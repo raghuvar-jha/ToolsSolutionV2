@@ -105,7 +105,7 @@ Run it in this order:
 | 3.9 | Partners + Certifications | 5.12, 5.13 | ts-partners.png, ts-certifications.png |
 | 3.10 | CustomerReviews | 5.14 | 11-customer-reviews.png |
 | 3.11 | SeoContent (write the MDX copy too) | 5.15 | 12-seo-content.png |
-| 3.12 | PopularSearches | 5.16 | 13-popular-searches.png |
+
 
 ### P3.13 Search suggest
 ```

@@ -25,8 +25,8 @@
 | 13 | Customer Reviews | `sections/CustomerReviews` | white → `brand-50` gradient | `11-customer-reviews.png` |
 | 14 | SEO content | `sections/SeoContent` | white, grey top divider | `12-seo-content.png` |
 | 15 | Popular searches | `sections/PopularSearches` | white, grey top divider | `13-popular-searches.png` |
-| 16 | Value props | `layout/ValueProps` | white, grey top divider | `14-value-props.png` |
-| 17 | Footer links + bottom bar | `layout/Footer` | white | `15-footer.png` (**needed**) |
+| 16 | Value props | `layout/ValueProps` | white, grey top divider | `13-footer.png` (top) + `00-home-full.png` |
+| 17 | Footer links + bottom bar | `layout/Footer` | white | `13-footer.png` |
 | — | Floating WhatsApp button | `layout/WhatsAppFab` | `success` | from TS ref |
 
 Category showcase order (#9), one block per top category: **Cutting & Drilling → Power Tools → Measuring & Inspection → Hand Tools → Safety → Clamping & Workholding → Abrasives → Welding → Electricals → Pneumatics**.
@@ -68,8 +68,8 @@ Sampled from the Tools Solutions reference. Define them once in `src/app/globals
   --color-ink-400: #9ca3af;     /* MRP strike, review count */
   --color-line:    #e5e7eb;     /* borders, dividers */
   --color-line-strong: #c4c4c4; /* search input border (02-header.png) */
-  --color-page:    #f4f5f8;     /* hero band bg, section dividers (12px bars) */
-  --color-surface-muted: #f0f2f7; /* category showcase container */
+  --color-page:    #f4f5f8;     /* hero band bg */
+  --color-surface-muted: #f0f2f7; /* category showcase container, 15px section divider bars, footer bottom bar */
 
   /* Category tile pastels (cycled per showcase block, replaces Moglix peach/sage) */
   --color-tile-1: #e3eeff;
@@ -151,7 +151,7 @@ const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], varia
 - **Container:** `mx-auto w-full max-w-[1440px] px-4` (16px gutters). The Moglix content runs edge to edge with 16px side gutters.
 - **Vertical rhythm between home sections:** 56px (`mt-14`) from the bottom of one section to the next section title.
 - **Section header → content:** 20px.
-- **Grey divider bars** (above SEO, Popular searches, Value props): full-bleed `h-3 bg-page` (12px).
+- **Grey divider bars** (above SEO, Popular searches, Value props): full-bleed **15px** `bg-surface-muted` (measured 15.0 for all three in `00-home-full.png`, colour #efeff4).
 - **Breakpoints:** `sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1440`.
 - **Product carousel visible items:** 2xl 7 · xl 6 · lg 5 · md 4 · sm 2.5 (peek) · base 2.2 (peek).
 
@@ -262,16 +262,21 @@ Same container as 5.10 with no top row: SectionHeader "FEATURED ARRIVALS" + prod
 - 2 columns, gap-x 48, row gap 24. Each group: label chip (`page` bg, 12/700 UPPERCASE ink-700, px 6 h 22, radius-xs) then links `seo-body` separated by ` | ` in ink-400.
 
 ### 5.17 ValueProps
-- 5 columns separated by 1px vertical `line` rules, padding 32 0.
-- Each: icon 36px (`brand-600` duotone) → 16px → title 15/500 ink-900 → desc 13/20 ink-500 with `<b>` emphasis.
-- Items: Great Value · Nationwide Delivery · Secure Payment · Buyer Protection · 365 Days Help Desk (with green WhatsApp Chat link).
+Measured in `00-home-full.png` (2.2×, layout at 1440) and `13-footer.png` (1.81×, captured at a wider viewport, so used for vertical distances only). y is measured from below the 15px grey bar.
+- 5 equal columns of the px-16 container, each with px 14 (text starts at x 30). Below lg: 2 columns.
+- 1px `surface-muted` dividers between columns (not before the first), from y 57 to the bottom of the description.
+- Each item: icon 30 (`brand-600` stroke, `brand-100` fill), ink top at y 40 · 19px · title **14/20 700 ink-700** (cap at y 92) · 2px · description **12/16.5 ink-500** with `<b>` in 500 ink-700.
+- Padding: top 39, bottom 42. The footer's top border sits at y 185.
+- Items: Great Value · Nationwide Delivery · Secure Payment · Buyer Protection · 365 Days Help Desk. The help desk line is a green (`success`) WhatsApp Chat link when `NEXT_PUBLIC_WHATSAPP_NUMBER` is set, otherwise the support email, otherwise "Contact Us".
 
 ### 5.18 Footer
-- 5 link columns (`footer-h` + `footer-link`): **Tools Solutions** (About Us, Careers, Press, Blog, Sitemap) · **Help** (Contact Us, Track My Order, Buying Guide, Payments, Shipping) · **FAQs** (Order Tracking, Cancellation and Return, Refund, Warranty) · **TS Own** (Popular Searches, Best Deals, Online Assist, Brand Store) · **Miscellaneous** (Bulk Enquiry, TS Business, Supplier Central, Become a Partner).
-- Bottom bar: ⚠️ **needs `15-footer.png`**. The Moglix capture cuts off below the link columns. Until the screenshot arrives, use: socials row, app badges, payment icons (Visa, Mastercard, RuPay, UPI, GPay, PhonePe), and "© 2026 Tools Solutions, Noida. All Rights Reserved."
+- 1px `line` top border, full-bleed. Same 5-column grid as ValueProps (2 columns on mobile, 3 on md).
+- Columns: heading **14/20 700 ink-700**, cap 42px below the border (padding-top 37) · 12px · links **12/26 ink-700**, hover `brand-600`. **Tools Solutions** (About Us, Careers, Press, Blog, Sitemap) · **Help** (Contact Us, Track My Order, Buying Guide, Payments, Shipping) · **FAQs** (Order Tracking, Cancellation and Return, Refund, Warranty) · **TS Own** (Popular Searches, Best Deals, Online Assist, Brand Store) · **Miscellaneous** (Bulk Enquiry, TS Business, Supplier Central, Become a Partner).
+- Contact row, 42px below the last link, height 32.5, inset 14 to match the column text. The reference has app-store badges (left), a 16px `brand-600` email with an envelope icon plus "In case of any concern, mail us" 12 ink-500 (centre), and 6 social circles of 32.5 with 9px gaps (right). Tools Solutions has no app yet, so the left slot shows the payment methods as 32px bordered chips (UPI, RuPay, Visa, Mastercard, GPay, PhonePe). The email renders when `NEXT_PUBLIC_SUPPORT_EMAIL` is set. Socials are added once the client's profile URLs are known.
+- Bottom bar: 44px below the contact row, full-bleed `surface-muted`, height 53, text 12 ink-700. Left: "Terms of Use | Copyright | Privacy Policy | Compliance". Right: "© 2026 Tools Solutions, Noida. All Rights Reserved."
 
 ### 5.19 WhatsAppFab
-56px circle, `success` bg, white chat icon, fixed bottom-right 24px, `shadow-card-hover`. Links to `https://wa.me/<client number>`.
+56px circle, `success` bg, white `MessageCircle` 28, fixed bottom-right 24px, `shadow-card-hover`, scale 1.05 on hover. Links to `https://wa.me/<NEXT_PUBLIC_WHATSAPP_NUMBER>` and is not rendered when the number is unset.
 
 ---
 
