@@ -66,7 +66,7 @@ docs/design/            reference screenshots (see docs/design/README.md)
 - Clamp product titles to 2 lines with `line-clamp-2`. Never truncate in JavaScript.
 - Carousels use Embla with `align: "start"`, `containScroll: "trimSnaps"`, and arrows only on desktop (DESIGN.md §5.6).
 - Data access goes in `lib/queries/*`. Components never import `prisma` directly.
-- Use `unstable_cache` / `revalidate` for home queries (revalidate: 3600).
+- Cache home queries with `"use cache"` + `cacheLife({ revalidate: 3600 })` + `cacheTag("home")` (Cache Components is on; `unstable_cache` is superseded in Next 16).
 - Every home section's root element (layout and section components, DESIGN.md §1) carries `data-section="<kebab-name>"`, the kebab-case of its component name: `HeroCarousel` → `hero-carousel`, `PromoBanners4` → `promo-banners-4`, `Bestsellers` → `bestsellers`. `/dev/compare?section=` and `pnpm test:visual` locate sections by it.
 - Accessibility: every icon-only button gets an `aria-label`, images get meaningful `alt`, and focus rings use `ring-brand-500`.
 

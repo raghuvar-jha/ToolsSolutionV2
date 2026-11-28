@@ -67,6 +67,7 @@ Sampled from the Tools Solutions reference. Define them once in `src/app/globals
   --color-ink-500: #6b7280;     /* secondary text */
   --color-ink-400: #9ca3af;     /* MRP strike, review count */
   --color-line:    #e5e7eb;     /* borders, dividers */
+  --color-line-strong: #c4c4c4; /* search input border (02-header.png) */
   --color-page:    #f4f5f8;     /* hero band bg, section dividers (12px bars) */
   --color-surface-muted: #f0f2f7; /* category showcase container */
 
@@ -159,28 +160,32 @@ const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], varia
 ## 5. Components
 
 ### 5.1 PromoStrip (40px)
-- Full-bleed `.bg-brand-gradient`, height 40, content centred.
-- Left: white Tools Solutions wordmark (h 18) + "Business" (14/500 white).
-- Middle: "Smart Procurement for Industry. Bulk Pricing. GST Invoices. Pan-India Delivery." (14/400 white, ellipsis on small screens).
-- Right: button "Explore TS Business", white bg, `brand-700` text 14/500, h 28, px 16, radius-sm.
+Measured from `01-promo-strip.png` (2.2× capture, CSS px at 1440).
+- Full-bleed `.bg-brand-gradient`, height 40, one row centred in the container.
+- Left: white Tools Solutions wordmark (≈ 58×21 in the reference) + 6px + "Business" (14/500 white).
+- 12px → middle: "Smart Procurement for Industry. Bulk Pricing. GST Invoices. Pan-India Delivery." (14/400 white, ellipsis when space runs out).
+- 48px → button "Explore TS Business": white bg, `brand-700` text 14/500, **h 30, px 20**, radius-sm. Links to `/rfq`.
 - Hidden below `md`.
 
-### 5.2 Header (64px, sticky, white)
-Left to right, vertically centred, `gap-8`:
-1. **Logo**: 120×32 (`/images/brand/logo-dark.svg`).
-2. **Location block** (w 190): `MapPin` 16px `brand-600` · line 1 "Location not set" 12/500 ink-700 · line 2 "Select delivery location ›" 13/500 `brand-600`. Clicking it opens a pincode popover.
-3. **Search** (flex-1, max-w 650, h 40): input with 1px `line` border, radius-sm left, placeholder "Search Product, Category, Brand..." 14 ink-400. Button: 60×40 `brand-600`, radius-sm right, white `Search` icon 20px. Typing opens a suggest dropdown (products, categories, brands).
-4. **Actions** (`gap-10`, each is icon 22px ink-700 + label 14/400): `CircleUser` "Login Now" · `Truck` "Track Order" · `ShoppingCart` "Cart" (with brand-600 count badge 16px) · `EllipsisVertical`.
-- On scroll, the header stays sticky and the promo strip scrolls away. Add `shadow-rail` once scrolled.
-- Mobile: logo + cart + menu on row 1, full-width search on row 2.
+### 5.2 Header (64px + 1px line, sticky, white)
+Measured from `02-header.png`. x positions are at a 1440 viewport.
+- Bottom edge **at rest**: 1px `line` border + `shadow-rail` (the reference shows both before scrolling). Sticky at `top: 0`; the promo strip scrolls away above it.
+1. **Logo** box 110 wide, from x 16 (reference logo ink 84×24.5). Interim text wordmark until the client SVG (`/images/brand/logo-dark.svg`) arrives.
+2. **Location block** from x 142, 178 wide (the trailing space is the gap to search): `MapPin` 15px `brand-600` aligned to line 1 · 8px · line 1 "Location not set" / "Deliver to {pincode}" 12/500 ink-700 · line 2 "Select delivery location" / "{city}" **12/400 ink-700** + `ChevronRight` 16. Line-height 18 (baseline-to-baseline 18.2 in the reference). Clicking opens a pincode popover (zod-validated 6-digit PIN, persisted in the zustand location store).
+3. **Search**: x 320 → 884, **`flex-1 max-w-[564px]`, h 40**. Input: 1px **`line-strong`** border, **radius-md** on the left, px 16, placeholder "Search Product, Category, Brand..." 14 **ink-500**. Button: 60×40 `brand-600`, radius-md on the right, white `Search` icon 20px.
+4. **Actions** (`ml-auto`, items **50px** apart, icon 22 ink-700 + 12px + label 14/400): `CircleUser` "Login Now" (icon at x 981) · `Truck` "Track Order" (x 1130) · `ShoppingCart` "Cart" (x 1288) with a `brand-600` count badge (16px, 10/500 white) · 37px · `EllipsisVertical` 28 / stroke 2.5 (ink x 1396–1401), 11px from the container's right padding.
+- Hover: text `brand-600`. Focus: `ring-2 ring-brand-500`.
+- Responsive: **xl** as above · **lg** Track Order label hidden, items 24 apart · **md** icons only, items 20 apart · **< md** row 1 logo + cart + kebab (56px), row 2 full-width search, row 3 single-line location ("Deliver to 201301 · Noida ›"). The kebab menu carries Login and Track Order below `md`.
 
-### 5.3 CategoryRail (≈100px, white, shadow-rail)
-- 11 equal columns spread across the container (`justify-between`).
-- Each item: 48×48 icon image → 6px → label `rail-label`, centred, max 2 lines, max-w 140.
-- Optional badge "NEW": 22×12, `new-badge` bg, 8px/700 text, sits above the icon top-left.
-- Hover: label turns `brand-600`, and a mega-menu panel (white, shadow-card-hover, 3–4 columns of subcategory links) opens below.
+### 5.3 CategoryRail (99px, white, shadow-rail)
+Measured from `03-category-rail.png` / `03b-mega-menu.png` (y from the rail's top edge, under the header's 1px line).
+- 11 items, `justify-between`, each with px 16 (px 8 at lg). First label starts at x 32, last ends at x 1407 at 1440.
+- Each item: padding-top 14 · **32×32** icon (`object-contain`) · 6px · label **13/16 500 ink-700**, centred, max 2 lines. Multi-word labels break at the most balanced word boundary ("24 hrs / Delivery", "Safety / Supplies"); single words stay on one line.
+- Badge "NEW": **24×11**, `new-badge` bg, 8px/700 ink-900 text, radius-xs, pinned to the icon's **top-right** (3px outside, 3px up).
+- Hover/focus: label and icon turn `brand-600`, and a 2px `brand-600` underline sits on the rail's bottom edge under the item.
+- **Mega-menu** (lg+, opens on hover or keyboard focus, 120ms fade with 4px slide): full-width white panel under a 1px `line`, `shadow-card-hover`, **5 columns of equal width**, alternating white / `page`. Each child category is a heading (14/500 ink-900) followed by links to the brands stocked in it (14/400 ink-600, `/c/{child}?brand={brand}`). Children fill columns left to right and stack when there are more than 5. "View all {category} ›" (14/500 brand-600) closes the panel.
 - Items: 24 hrs Delivery (NEW) · Cutting & Drilling · Power Tools · Measuring & Inspection · Hand Tools · Safety Supplies · Clamping & Workholding · Abrasives · Welding · Electricals · TS Express (NEW).
-- Mobile: horizontal scroll, 72px items.
+- Below lg: horizontal scroll (snap, hidden scrollbar), 72px items, 12/16 labels, no mega-menu.
 
 ### 5.4 HeroCarousel (page band, padding-top 20)
 - Slide: full container width, **1408×300** (aspect 4.69:1), radius-md top corners only, `object-cover`.
