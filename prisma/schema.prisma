@@ -1,0 +1,203 @@
+// Data model: docs/SPEC.md §3.
+// Prisma 7: connection URLs live in prisma.config.ts (Migrate) and src/lib/prisma.ts (runtime adapter).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  name          String
+  iconUrl       String? // category rail icon
+  imageUrl      String? // tile / city card image
+  parentId      String?
+  parent        Category?       @relation("CategoryTree", fields: [parentId], references: [id])
+  children      Category[]      @relation("CategoryTree")
+  railOrder     Int? // position in CategoryRail (null = not in rail)
+  showcaseOrder Int? // position of CategoryShowcase block on home (null = none)
+  isNew         Boolean         @default(false)
+  products      Product[]
+  brands        CategoryBrand[]
+  cityLinks     CityCategory[]
+  seoText       String?
+
+  @@index([parentId])
+}
+
+model Brand {
+  id         String          @id @default(cuid())
+  slug       String          @unique
+  name       String
+  logoUrl    String
+  isPartner  Boolean         @default(false) // Partners section
+  products   Product[]
+  categories CategoryBrand[]
+}
+
+// "Top Brands & Related Categories" (4 per showcase)
+model CategoryBrand {
+  categoryId String
+  brandId    String
+  position   Int
+  category   Category @relation(fields: [categoryId], references: [id])
+  brand      Brand    @relation(fields: [brandId], references: [id])
+
+  @@id([categoryId, brandId])
+}
+
+model Product {
+  id               String         @id @default(cuid())
+  slug             String         @unique
+  sku              String         @unique // e.g. TS-ANC-HSS-22X50
+  name             String // full Moglix-style long name
+  shortDescription String
+  description      String
+  price            Int // INR, GST inclusive, whole rupees
+  mrp              Int
+  gstRate          Int            @default(18)
+  stock            Int
+  moq              Int            @default(1)
+  unit             String         @default("Piece") // Piece, Pack of 10, Set, Box
+  hsnCode          String
+  warrantyMonths   Int?
+  ratingAvg        Decimal        @default(0) @db.Decimal(2, 1)
+  ratingCount      Int            @default(0)
+  isBestseller     Boolean        @default(false)
+  isFeatured       Boolean        @default(false) // Featured Arrivals
+  is24hr           Boolean        @default(false)
+  categoryId       String
+  brandId          String
+  category         Category       @relation(fields: [categoryId], references: [id])
+  brand            Brand          @relation(fields: [brandId], references: [id])
+  images           ProductImage[]
+  specs            ProductSpec[]
+  priceTiers       PriceTier[]
+  reviews          Review[]
+  createdAt        DateTime       @default(now())
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([isBestseller])
+  @@index([isFeatured])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  alt       String
+  position  Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductSpec {
+  id        String  @id @default(cuid())
+  productId String
+  label     String
+  value     String
+  position  Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model PriceTier {
+  id        String  @id @default(cuid())
+  productId String
+  minQty    Int
+  price     Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id])
+  author     String
+  city       String?
+  company    String?
+  rating     Int
+  title      String?
+  body       String
+  tag        String? // "Fast Delivery" | "Genuine Product" | "Great Value" | "Bulk Ready"
+  isFeatured Boolean  @default(false) // home CustomerReviews
+  createdAt  DateTime @default(now())
+}
+
+model City {
+  id         String         @id @default(cuid())
+  slug       String         @unique
+  name       String
+  position   Int
+  categories CityCategory[]
+}
+
+model CityCategory {
+  cityId       String
+  categoryId   String
+  startingFrom Int
+  position     Int
+  city         City     @relation(fields: [cityId], references: [id])
+  category     Category @relation(fields: [categoryId], references: [id])
+
+  @@id([cityId, categoryId])
+}
+
+enum BannerSlot {
+  HERO
+  PROMO4
+  SERVICE3
+}
+
+model Banner {
+  id             String     @id @default(cuid())
+  slot           BannerSlot
+  title          String // tab title for HERO e.g. "BLACK FRIDAY SALE"
+  subtitle       String? // tab subtitle e.g. "Upto ₹4000 OFF"
+  imageUrl       String
+  mobileImageUrl String?
+  href           String
+  position       Int
+  isActive       Boolean    @default(true)
+}
+
+model Certificate {
+  id        String   @id @default(cuid())
+  title     String
+  issuer    String
+  imageUrl  String
+  validFrom DateTime
+  validTo   DateTime
+  position  Int
+}
+
+model PopularSearchGroup {
+  id       String              @id @default(cuid())
+  label    String
+  position Int
+  links    PopularSearchLink[]
+}
+
+model PopularSearchLink {
+  id       String             @id @default(cuid())
+  groupId  String
+  label    String
+  href     String
+  position Int
+  group    PopularSearchGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+}
+
+model Rfq {
+  id        String   @id @default(cuid())
+  name      String
+  company   String?
+  phone     String
+  email     String?
+  gstin     String?
+  message   String
+  createdAt DateTime @default(now())
+}
