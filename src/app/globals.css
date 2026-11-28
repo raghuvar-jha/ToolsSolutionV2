@@ -28,8 +28,8 @@
   --color-ink-400: #9ca3af;     /* MRP strike, review count */
   --color-line:    #e5e7eb;     /* borders, dividers */
   --color-line-strong: #c4c4c4; /* search input border (02-header.png) */
-  --color-page:    #f4f5f8;     /* hero band bg, section dividers (12px bars) */
-  --color-surface-muted: #f0f2f7; /* category showcase container */
+  --color-page:    #f4f5f8;     /* hero band bg */
+  --color-surface-muted: #f0f2f7; /* category showcase container, 15px section divider bars, footer bottom bar */
 
   /* Category tile pastels (cycled per showcase block, replaces Moglix peach/sage) */
   --color-tile-1: #e3eeff;
