@@ -195,7 +195,7 @@ model Rfq { id String @id @default(cuid()); name String; company String?; phone 
 (Cart, Order, User and Address are added in Phase 5.)
 
 ## 4. Home data queries (`src/lib/queries/home.ts`)
-One cached function per section, all wrapped in `unstable_cache(..., { revalidate: 3600, tags: ["home"] })`:
+One cached function per section, each starting with `"use cache"`, `cacheLife({ revalidate: 3600 })` and `cacheTag("home")` (Next 16 Cache Components; replaces `unstable_cache`):
 `getRailCategories()`, `getBanners(slot)`, `getCitiesWithCategories()`, `getBestsellers(14)`, `getShowcaseBlocks()` (category + 4 brands + 4 child categories + 12 products), `getFeatured(12)`, `getPartners()`, `getCertificates()`, `getFeaturedReviews(8)`, `getPopularSearches()`.
 Fetch them in parallel with `Promise.all` in `app/(store)/page.tsx`.
 
