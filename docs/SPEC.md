@@ -1,0 +1,272 @@
+# SPEC.md — Technical Specification
+
+## 1. Stack
+| Concern | Choice | Notes |
+|---|---|---|
+| Framework | Next.js (latest stable, App Router, RSC) | `create-next-app --ts --tailwind --eslint --app --src-dir --import-alias "@/*"` |
+| Language | TypeScript, `strict: true`, `noUncheckedIndexedAccess: true` | |
+| Styling | Tailwind CSS v4 (`@theme` tokens in `globals.css`) | No UI kit |
+| DB | Neon Postgres | One branch for `main`, one for `dev` |
+| ORM | Prisma + `@prisma/adapter-neon` + `@neondatabase/serverless` | Pooled URL for the app, direct URL for migrations |
+| Carousels | `embla-carousel-react` + `embla-carousel-autoplay` | |
+| Icons | `lucide-react` | |
+| Validation | `zod` | All route handlers and server actions |
+| Client state | `zustand` (cart, location) with `persist` | Sync to the DB cart once logged in (Phase 5) |
+| Auth (Phase 5) | Auth.js (NextAuth v5) with phone OTP / email magic link | |
+| Search | Postgres full-text (`tsvector` on name + brand + sku) + `pg_trgm` for suggest | Upgrade to Meilisearch later if needed |
+| Images | `next/image`, local `/public/images` | |
+| Testing | Playwright (visual + e2e), Vitest (utils) | |
+| Hosting | Vercel + Neon | |
+| Package manager | pnpm | |
+
+### Environment (`.env.example`)
+```
+DATABASE_URL="postgresql://...-pooler.../neondb?sslmode=require"      # app (pooled)
+DIRECT_URL="postgresql://.../neondb?sslmode=require"                  # migrations
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+NEXT_PUBLIC_WHATSAPP_NUMBER="91XXXXXXXXXX"
+```
+
+### `src/lib/prisma.ts`
+Use a singleton `PrismaClient` with the Neon adapter (`new PrismaNeon({ connectionString: process.env.DATABASE_URL })`) and cache it on `globalThis` in dev. Follow the current Prisma docs for the exact adapter API, because it has changed between major versions.
+
+## 2. Routes
+| Route | Type | Purpose | Phase |
+|---|---|---|---|
+| `/` | RSC, ISR 3600 | Home (DESIGN.md §1) | 1–3 |
+| `/c/[slug]` | RSC | Category listing: filters (brand, price, rating, availability), sort, pagination of 24 | 4 |
+| `/p/[slug]` | RSC + client islands | Product detail: gallery, price block, bulk tier pricing, specs table, reviews, similar products | 4 |
+| `/brands/[slug]` | RSC | Brand store | 4 |
+| `/search?q=` | RSC | Search results (same layout as category) | 4 |
+| `/cart` | client | Cart, GST breakup, pincode serviceability | 5 |
+| `/checkout` | client | Address → payment (stub) → confirmation | 5 |
+| `/track-order` | RSC | Order lookup | 5 |
+| `/rfq` | server action | "Bulk Orders? Get Custom Quotes" form | 5 |
+| `/dev/compare` | dev only | Reference overlay tool | 0 |
+| `/api/search/suggest` | GET | Top 5 products + 3 categories + 3 brands | 3 |
+
+> PLP, PDP, cart and checkout need **their own Moglix reference screenshots** in `docs/design/` before Phase 4/5 (see `docs/design/README.md`).
+
+## 3. Data model (`prisma/schema.prisma`)
+```prisma
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters", "fullTextSearchPostgres"]
+}
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  iconUrl     String?    // category rail icon
+  imageUrl    String?    // tile / city card image
+  parentId    String?
+  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryTree")
+  railOrder   Int?       // position in CategoryRail (null = not in rail)
+  showcaseOrder Int?     // position of CategoryShowcase block on home (null = none)
+  isNew       Boolean    @default(false)
+  products    Product[]
+  brands      CategoryBrand[]
+  cityLinks   CityCategory[]
+  seoText     String?
+  @@index([parentId])
+}
+
+model Brand {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  logoUrl   String
+  isPartner Boolean  @default(false)   // Partners section
+  products  Product[]
+  categories CategoryBrand[]
+}
+
+model CategoryBrand {           // "Top Brands & Related Categories" (4 per showcase)
+  categoryId String
+  brandId    String
+  position   Int
+  category   Category @relation(fields: [categoryId], references: [id])
+  brand      Brand    @relation(fields: [brandId], references: [id])
+  @@id([categoryId, brandId])
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  sku          String   @unique          // e.g. TS-ANC-HSS-22X50
+  name         String                     // full Moglix-style long name
+  shortDescription String
+  description  String
+  price        Int                        // INR, GST inclusive, whole rupees
+  mrp          Int
+  gstRate      Int      @default(18)
+  stock        Int
+  moq          Int      @default(1)
+  unit         String   @default("Piece") // Piece, Pack of 10, Set, Box
+  hsnCode      String
+  warrantyMonths Int?
+  ratingAvg    Decimal  @db.Decimal(2,1) @default(0)
+  ratingCount  Int      @default(0)
+  isBestseller Boolean  @default(false)
+  isFeatured   Boolean  @default(false)  // Featured Arrivals
+  is24hr       Boolean  @default(false)
+  categoryId   String
+  brandId      String
+  category     Category @relation(fields: [categoryId], references: [id])
+  brand        Brand    @relation(fields: [brandId], references: [id])
+  images       ProductImage[]
+  specs        ProductSpec[]
+  priceTiers   PriceTier[]
+  reviews      Review[]
+  createdAt    DateTime @default(now())
+  @@index([categoryId]) @@index([brandId]) @@index([isBestseller]) @@index([isFeatured])
+}
+
+model ProductImage { id String @id @default(cuid()); productId String; url String; alt String; position Int
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade) }
+
+model ProductSpec  { id String @id @default(cuid()); productId String; label String; value String; position Int
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade) }
+
+model PriceTier    { id String @id @default(cuid()); productId String; minQty Int; price Int
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade) }
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+  author    String
+  city      String?
+  company   String?
+  rating    Int
+  title     String?
+  body      String
+  tag       String?          // "Fast Delivery" | "Genuine Product" | "Great Value" | "Bulk Ready"
+  isFeatured Boolean @default(false)   // home CustomerReviews
+  createdAt DateTime @default(now())
+}
+
+model City {
+  id       String @id @default(cuid())
+  slug     String @unique
+  name     String
+  position Int
+  categories CityCategory[]
+}
+
+model CityCategory {
+  cityId     String
+  categoryId String
+  startingFrom Int
+  position   Int
+  city     City     @relation(fields: [cityId], references: [id])
+  category Category @relation(fields: [categoryId], references: [id])
+  @@id([cityId, categoryId])
+}
+
+enum BannerSlot { HERO PROMO4 SERVICE3 }
+model Banner {
+  id        String     @id @default(cuid())
+  slot      BannerSlot
+  title     String         // tab title for HERO e.g. "BLACK FRIDAY SALE"
+  subtitle  String?        // tab subtitle e.g. "Upto ₹4000 OFF"
+  imageUrl  String
+  mobileImageUrl String?
+  href      String
+  position  Int
+  isActive  Boolean @default(true)
+}
+
+model Certificate { id String @id @default(cuid()); title String; issuer String; imageUrl String; validFrom DateTime; validTo DateTime; position Int }
+
+model PopularSearchGroup { id String @id @default(cuid()); label String; position Int; links PopularSearchLink[] }
+model PopularSearchLink  { id String @id @default(cuid()); groupId String; label String; href String; position Int
+  group PopularSearchGroup @relation(fields: [groupId], references: [id], onDelete: Cascade) }
+
+model Rfq { id String @id @default(cuid()); name String; company String?; phone String; email String?; gstin String?; message String; createdAt DateTime @default(now()) }
+```
+(Cart, Order, User and Address are added in Phase 5.)
+
+## 4. Home data queries (`src/lib/queries/home.ts`)
+One cached function per section, all wrapped in `unstable_cache(..., { revalidate: 3600, tags: ["home"] })`:
+`getRailCategories()`, `getBanners(slot)`, `getCitiesWithCategories()`, `getBestsellers(14)`, `getShowcaseBlocks()` (category + 4 brands + 4 child categories + 12 products), `getFeatured(12)`, `getPartners()`, `getCertificates()`, `getFeaturedReviews(8)`, `getPopularSearches()`.
+Fetch them in parallel with `Promise.all` in `app/(store)/page.tsx`.
+
+## 5. Seed data (demo but realistic, never placeholders)
+
+Seed is split by entity in `prisma/seed/data/*.ts` and is idempotent (upsert by slug/sku).
+
+### 5.1 Volumes
+| Entity | Count |
+|---|---|
+| Top categories | 10 (with railOrder and showcaseOrder) |
+| Sub-categories | 4–6 per top category (≈50) |
+| Brands | 24 |
+| Products | **≥ 12 per top category, 140 total**, each with 1–4 images, 6–10 specs and 2–3 price tiers |
+| Reviews | 3–8 per bestseller product + 10 featured home reviews |
+| Cities | 15: Delhi-NCR, Noida, Gurugram, Bengaluru, Chennai, Mumbai, Pune, Ahmedabad, Hyderabad, Kolkata, Lucknow, Jaipur, Chandigarh, Indore, Coimbatore |
+| City categories | 10 per city |
+| Banners | 5 HERO, 4 PROMO4, 3 SERVICE3 |
+| Certificates | 3 (Magicut Dealer ×2, XPS Dealer) |
+| Popular search groups | 16, 6–8 links each |
+
+### 5.2 Category tree
+- **Cutting & Drilling**: Annular Cutters, TCT Hole Saws, HSS Drill Bits, Core Cutters, Taps & Dies, Reamers
+- **Power Tools**: Drills, Angle Grinders, Impact Drivers, Rotary Hammers, Cordless Combo Kits, Circular Saws
+- **Measuring & Inspection**: Micrometers, Vernier Calipers, Dial Indicators, Height Gauges, Measuring Tapes, Laser Distance Meters
+- **Hand Tools**: Spanners & Wrenches, Pliers, Screwdrivers, Socket Sets, Hammers, Tool Kits
+- **Safety Supplies**: Safety Shoes, Safety Helmets, Safety Gloves, Safety Goggles, Respiratory Masks
+- **Clamping & Workholding**: Bench Vices, Drill Machine Vices, C-Clamps, Toggle Clamps, Magnetic Bases
+- **Abrasives**: Cutting Wheels, Grinding Wheels, Flap Discs, Sanding Belts
+- **Welding**: Welding Machines, Electrodes, Welding Helmets, Welding Accessories
+- **Electricals**: House Wires, Extension Boards, MCBs, Batteries
+- **Pneumatics**: Air Compressors, Air Impact Wrenches, Spray Guns, Pneumatic Fittings
+
+### 5.3 Brands
+Bosch, Dewalt, Makita, Stanley, Black+Decker, Magicut, KPT, XPS, Insize, Mitutoyo, Yamayo, Taparia, Eastman, Jhalani, Karam, Udyogi, 3M, Venus, Norton, Cumi, Ador, Esab, Polycab, Ingco.
+Partners (`isPartner`): Bosch, Magicut, KPT, XPS, Insize, Dewalt.
+
+### 5.4 Product naming and pricing rules
+- **Name pattern (Moglix-long):** `{Brand} {Model} {Key spec} {Product type} {Pack}`. Examples:
+  - `Magicut 22x50mm HSS Annular Cutter with Weldon Shank, Pack of 1`
+  - `Bosch GSB 550 Professional 13mm 550W Impact Drill Machine`
+  - `Insize 3203-25A 0-25mm Outside Micrometer with 0.01mm Resolution`
+  - `Bosch GWS 600 Professional 100mm 670W Angle Grinder`
+  - `KPT 38x50mm TCT Annular Cutter for Rail & Steel Plate`
+  - `Karam FS 05 Steel Toe PU Sole Black Safety Shoes, Size 8`
+- **Price:** realistic Indian street prices (₹149 – ₹48,999). `mrp = price / (1 - d)` with discount `d` between 8% and 69%, rounded to end in 9 or 0.
+- **Price tiers:** qty 10 → −4%, qty 50 → −8%, qty 100 → −12%.
+- **Ratings:** 3.9–5.0, counts 1–240. Bestsellers ≥ 4.3.
+- **SKU:** `TS-{CAT3}-{BRAND3}-{SPEC}`, unique.
+- **HSN:** real HSN per type (8207 drill/cutter tools, 8467 power tools, 9017 measuring, 6403 safety shoes, 8515 welding, 8544 wires, 8204 spanners).
+- **Specs:** real attribute names for the type (e.g. annular cutter: Diameter, Depth of Cut, Shank Type, Material, Coating, Compatible Machine, Pack Size).
+- **Reviews:** Indian names, 1–3 sentences, B2B-flavoured ("Ordered 40 pcs for our fabrication unit in Manesar…").
+
+### 5.5 Images (no placeholders)
+Use them in this order of preference:
+1. **Client photos.** Tools Solutions already has product shots (annular cutter, drill, micrometer, grinder in their current site). Put them in `public/images/products/` named `{sku}.webp`.
+2. **Manufacturer press images** that the client is an authorised dealer for (Magicut, KPT, XPS, Bosch). Use only with the client's confirmation.
+3. **Generated product renders** (AI image tool, white background, studio lighting) for any gaps, stored locally. Never hot-link.
+The seed must reference only files that exist. Add a `pnpm images:check` script that fails if any `imageUrl` in the seed is missing on disk.
+
+## 6. Content
+`src/content/seo-home.mdx`: about 700 words of original copy that mirrors the Moglix SEO block structure (intro, top-selling categories with bold leads, brands, offers and coupons: GST invoice, bulk pricing, RFQ, payment options, why buy from Tools Solutions, app/WhatsApp). Mention Noida, pan-India delivery, the authorised-dealer status and GST invoicing.
+
+## 7. Performance and SEO
+- LCP image = first hero slide, `priority`, `fetchPriority="high"`, preloaded.
+- Lazy-load everything below Bestsellers. Category showcase blocks render server-side, with carousels hydrating on visibility.
+- JSON-LD: `Organization` + `WebSite` (SearchAction) on home, `Product` + `AggregateRating` + `Offer` on PDP, `BreadcrumbList` on PLP/PDP.
+- `generateMetadata` on all dynamic routes, plus `sitemap.ts` and `robots.ts`.
+- Budgets: home JS ≤ 170KB gz, Lighthouse perf ≥ 90 / a11y ≥ 95 on desktop.
+
+## 8. Visual QA workflow
+1. Reference screenshots live in `docs/design/` (1440 wide, DPR 1).
+2. `/dev/compare?ref=07-bestsellers.png&section=bestsellers` renders the live section with the reference absolutely positioned on top, with an opacity slider, a difference blend toggle and an x/y nudge.
+3. `pnpm test:visual` uses Playwright to screenshot each `[data-section]` at 1440 and save it to `tests/visual/__out__/`, so you can compare side by side with the references. A pixel diff isn't used because the colours intentionally differ.

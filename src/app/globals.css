@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — navy → royal blue */
+  --color-brand-950: #0b1437;
+  --color-brand-900: #162456;   /* active pills, dark panels, footer logo bg */
+  --color-brand-800: #1c398e;   /* certifications block, strong headings accent */
+  --color-brand-700: #1e40af;
+  --color-brand-600: #2563eb;   /* primary buttons, links, "Today's Deals" */
+  --color-brand-500: #2a7af7;   /* gradient end, focus ring */
+  --color-brand-200: #bfdbfe;
+  --color-brand-100: #dbeafe;
+  --color-brand-50:  #eff6ff;   /* VIEW ALL pill bg, active chip bg */
+
+  /* Semantic */
+  --color-success:    #008236;  /* rating badge bg, % OFF, "Starting From", WhatsApp */
+  --color-star:       #f97316;  /* review stars */
+  --color-star-empty: #d1d5db;
+  --color-tag-bg:     #fff1c2;  /* review tag chip */
+  --color-tag-fg:     #c27c0e;
+  --color-new-badge:  #facc15;
+
+  /* Neutrals */
+  --color-ink-900: #1f2937;     /* section titles */
+  --color-ink-700: #374151;     /* body, product titles */
+  --color-ink-600: #4b5563;
+  --color-ink-500: #6b7280;     /* secondary text */
+  --color-ink-400: #9ca3af;     /* MRP strike, review count */
+  --color-line:    #e5e7eb;     /* borders, dividers */
+  --color-page:    #f4f5f8;     /* hero band bg, section dividers (12px bars) */
+  --color-surface-muted: #f0f2f7; /* category showcase container */
+
+  /* Category tile pastels (cycled per showcase block, replaces Moglix peach/sage) */
+  --color-tile-1: #e3eeff;
+  --color-tile-2: #e4f4ec;
+  --color-tile-3: #fff2db;
+  --color-tile-4: #ece8ff;
+  --color-tile-5: #e2f3fb;
+  --color-tile-6: #fde9ec;
+
+  /* Font — see §3 */
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
+
+  /* Radii */
+  --radius-xs: 2px;   /* rating badge */
+  --radius-sm: 4px;   /* buttons, chips, inputs, pills */
+  --radius-md: 8px;   /* cards, panels, banners */
+  --radius-lg: 12px;  /* review cards, certification cards */
+
+  /* Shadows */
+  --shadow-card: 0 1px 4px rgb(16 24 40 / 0.06);
+  --shadow-card-hover: 0 6px 18px rgb(16 24 40 / 0.12);
+  --shadow-rail: 0 2px 6px rgb(16 24 40 / 0.06);
+  --shadow-arrow: 0 2px 8px rgb(16 24 40 / 0.18);
+}
+
+.bg-brand-gradient { background: linear-gradient(90deg, #162559 0%, #1c398e 45%, #2a7af7 100%); }
