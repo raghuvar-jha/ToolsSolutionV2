@@ -13,8 +13,15 @@ export type CartItem = {
   qty: number;
 };
 
+/** "Get GST Invoice" details from the cart (DESIGN.md §10.2), carried into checkout. */
+export type InvoiceDetails = { enabled: boolean; gstin: string; companyName: string };
+
 type CartState = {
   items: CartItem[];
+  invoice: InvoiceDetails;
+  setInvoice: (patch: Partial<InvoiceDetails>) => void;
+  /** Replaces the items (server cart merge after login). */
+  replace: (items: CartItem[]) => void;
   add: (item: Omit<CartItem, "qty">, qty?: number) => void;
   setQty: (productId: string, qty: number) => void;
   remove: (productId: string) => void;
@@ -26,6 +33,9 @@ export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
+      invoice: { enabled: false, gstin: "", companyName: "" },
+      setInvoice: (patch) => set((s) => ({ invoice: { ...s.invoice, ...patch } })),
+      replace: (items) => set({ items }),
       add: (item, qty = 1) =>
         set((s) => {
           const existing = s.items.find((i) => i.productId === item.productId);
@@ -46,7 +56,7 @@ export const useCartStore = create<CartState>()(
       name: "ts-cart",
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ items }) => ({ items }),
+      partialize: ({ items, invoice }) => ({ items, invoice }),
       skipHydration: true,
     },
   ),

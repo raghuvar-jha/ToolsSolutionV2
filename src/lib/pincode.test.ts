@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cityForPincode, pincodeSchema } from "./pincode";
+import { cityForPincode } from "./pincode";
+import { pincodeSchema } from "./pincode-schema";
 
 describe("pincodeSchema", () => {
   it.each(["110006", "201301", " 560001 "])("accepts %s", (pin) => {

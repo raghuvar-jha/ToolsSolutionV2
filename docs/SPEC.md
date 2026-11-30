@@ -13,7 +13,7 @@
 | Validation | `zod` | All route handlers and server actions |
 | Client state | `zustand` (cart, location) with `persist` | Sync to the DB cart once logged in (Phase 5) |
 | Auth (Phase 5) | Auth.js (NextAuth v5) with phone OTP / email magic link | |
-| Search | Postgres full-text (`tsvector` on name + brand + sku) + `pg_trgm` for suggest | Upgrade to Meilisearch later if needed |
+| Search | Postgres full-text (`tsvector` on name + brand + sku) + `pg_trgm` for suggest. `Product.searchVector` (name A, brand B, SKU C, `simple` config) is kept by triggers on Product and Brand. It has GIN and trigram indexes on product name and SKU, category name and brand name (migration `20261130140000_search_fts_trgm`, mirrored in `schema.prisma`). Queries: `lib/queries/search.ts` | Upgrade to Meilisearch later if needed |
 | Images | `next/image`, local `/public/images` | |
 | Testing | Playwright (visual + e2e), Vitest (utils) | |
 | Hosting | Vercel + Neon | |
@@ -25,6 +25,9 @@ DATABASE_URL="postgresql://...-pooler.../neondb?sslmode=require"      # app (poo
 DIRECT_URL="postgresql://.../neondb?sslmode=require"                  # migrations
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 NEXT_PUBLIC_WHATSAPP_NUMBER="91XXXXXXXXXX"
+AUTH_SECRET="..."              # signs session JWTs and OTP hashes
+SMS_PROVIDER=""                # "msg91" + MSG91_AUTH_KEY + MSG91_OTP_TEMPLATE_ID to send OTP SMS
+PAYMENTS_TEST_MODE=""          # "1" = offer the stub online payment in a production build (staging)
 ```
 
 ### `src/lib/prisma.ts`
@@ -180,6 +183,7 @@ model Banner {
   imageUrl  String
   mobileImageUrl String?
   href      String
+  ctaLabel  String?        // SERVICE3 button text e.g. "Track Now"
   position  Int
   isActive  Boolean @default(true)
 }
@@ -192,7 +196,19 @@ model PopularSearchLink  { id String @id @default(cuid()); groupId String; label
 
 model Rfq { id String @id @default(cuid()); name String; company String?; phone String; email String?; gstin String?; message String; createdAt DateTime @default(now()) }
 ```
-(Cart, Order, User and Address are added in Phase 5.)
+Phase 5 adds `User` (phone login), `OtpCode`, `Address`, `Cart`/`CartItem` (the signed-in user's server copy of the cart), and `Order`/`OrderItem`/`OrderEvent` with enums `OrderStatus`, `PaymentMethod` (COD, ONLINE_TEST), `PaymentStatus` and `SupplyType` (INTRA/INTER). Order money is in **paise**, and the order keeps snapshots of the address and lines. See `prisma/schema.prisma` and migration `20261130174136_accounts_cart_orders`.
+
+### Phase 5 behaviour
+- **Auth** (`src/auth.ts`, Auth.js v5 `next-auth@5.0.0-beta.32`): mobile + OTP via a Credentials provider (`phone-otp`), with JWT sessions (30 days).
+  - OTPs (`lib/otp.ts`): 6 digits, valid 10 minutes, at most one per 30 s and five an hour per number, five wrong tries burn the code. Only an HMAC (keyed by `AUTH_SECRET`) is stored.
+  - Delivery (`lib/sms.ts`): MSG91 when `SMS_PROVIDER=msg91`. Otherwise dev logs the code to the server console and production refuses.
+  - The header reads the session on the client (`SessionProvider`), so pages keep their static shell.
+- **Cart**: the zustand cart (localStorage) stays the client source of truth.
+  - `/api/cart/products` returns live prices, tiers, stock and MOQ.
+  - Signed in, `CartSync` merges the DB cart on login (larger quantity wins) and writes changes back after 600 ms.
+- **Orders** (`lib/actions/checkout.ts`): re-priced from the DB, with MOQ and stock checked. Stock is decremented only while available, GST is split by the address state (DESIGN.md §10.7), the server cart is cleared, and `revalidateTag("catalog", "max")` runs afterwards. Order numbers look like `TS-YYMMDD-XXXXX` (IST date).
+- **Track order**: order number + a mobile on the order (delivery or account). A miss gives one generic message.
+- **RFQ**: server action + zod → `Rfq`, with a honeypot field.
 
 ## 4. Home data queries (`src/lib/queries/home.ts`)
 One cached function per section, each starting with `"use cache"`, `cacheLife({ revalidate: 3600 })` and `cacheTag("home")` (Next 16 Cache Components; replaces `unstable_cache`):
@@ -265,6 +281,17 @@ The seed must reference only files that exist. Add a `pnpm images:check` script 
 - JSON-LD: `Organization` + `WebSite` (SearchAction) on home, `Product` + `AggregateRating` + `Offer` on PDP, `BreadcrumbList` on PLP/PDP.
 - `generateMetadata` on all dynamic routes, plus `sitemap.ts` and `robots.ts`.
 - Budgets: home JS ≤ 170KB gz, Lighthouse perf ≥ 90 / a11y ≥ 95 on desktop.
+- Status (2026-11-30, `next start`, Lighthouse 12):
+  - Desktop: perf 100 / a11y 100 / BP 96 / SEO 100, CLS 0.
+  - Mobile: perf 93 / a11y 100, CLS 0.
+  - Home JS: 164 KiB gz.
+  - BP 96 is only the 404s for image files not yet in `public/` (`pnpm images:check`).
+- How it's done:
+  - First hero slide preloaded per breakpoint (`HeroSlide`, `react-dom` `preload` with `media`).
+  - Product and review carousels keep Embla `active: false` until they are within 300px of the viewport (`useNearViewport`).
+  - zod for the pincode popover loads on demand (`lib/pincode-schema.ts`).
+  - JSON-LD in `lib/seo.ts`; `metadataBase` comes from `site.url` (`NEXT_PUBLIC_SITE_URL`, falling back to https://toolssolutions.in).
+- Don't wrap home sections in `<Suspense>`: React 19 outlines large completed boundaries to the end of the HTML, so the page is briefly short and the footer jumps (measured CLS 0.022 at 390px).
 
 ## 8. Visual QA workflow
 1. Reference screenshots live in `docs/design/` (1440 wide, DPR 1).

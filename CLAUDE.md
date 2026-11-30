@@ -49,7 +49,8 @@ src/
   components/
     layout/             PromoStrip, Header, CategoryRail, Footer, ValueProps
     sections/           one file per home section (see DESIGN.md §6)
-    product/            ProductCard, RatingBadge, Price, ProductCarousel
+    listing/            PLP / brand store / search layout (DESIGN.md §8)
+    product/            ProductCard, RatingBadge, Price, ProductCarousel, PDP parts (DESIGN.md §9)
     ui/                 Button, Chip, SectionHeader, ViewAllPill, CarouselArrow
   lib/                  prisma.ts, queries/*.ts, format.ts (₹ formatting), seo.ts
 prisma/

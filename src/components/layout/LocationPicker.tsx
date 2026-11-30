@@ -3,7 +3,6 @@
 import { ChevronRight, MapPin, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { pincodeSchema } from "@/lib/pincode";
 import { useLocationStore } from "@/lib/stores/location";
 
 /**
@@ -43,15 +42,19 @@ export function LocationPicker({ compact = false }: { compact?: boolean }) {
     };
   }, [open]);
 
+  // zod loads with the popover, not the page (home JS budget, SPEC §7).
+  const loadSchema = () => import("@/lib/pincode-schema").then((m) => m.pincodeSchema);
+
   const toggle = () => {
+    if (!open) void loadSchema();
     setValue(pincode ?? "");
     setError(null);
     setOpen((o) => !o);
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = pincodeSchema.safeParse(value);
+    const parsed = (await loadSchema()).safeParse(value);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Enter a valid 6-digit pincode");
       return;

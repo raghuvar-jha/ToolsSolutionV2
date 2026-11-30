@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
+import { site } from "@/lib/site";
+
 import "./globals.css";
 
 const roboto = Roboto({
@@ -10,6 +12,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "Tools Solutions – Industrial Tools Online in India",
   description:
     "Buy industrial tools online from Tools Solutions, Noida: cutting & drilling, power tools, measuring instruments and more with GST invoices and pan-India delivery.",

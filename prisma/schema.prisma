@@ -28,6 +28,7 @@ model Category {
   seoText       String?
 
   @@index([parentId])
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "Category_name_trgm_idx", type: Gin)
 }
 
 model Brand {
@@ -38,6 +39,8 @@ model Brand {
   isPartner  Boolean         @default(false) // Partners section
   products   Product[]
   categories CategoryBrand[]
+
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "Brand_name_trgm_idx", type: Gin)
 }
 
 // "Top Brands & Related Categories" (4 per showcase)
@@ -79,12 +82,19 @@ model Product {
   specs            ProductSpec[]
   priceTiers       PriceTier[]
   reviews          Review[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
   createdAt        DateTime       @default(now())
+  // Full-text vector (name A, brand B, SKU C), kept by triggers in migration 20261130140000_search_fts_trgm.
+  searchVector     Unsupported("tsvector")?
 
   @@index([categoryId])
   @@index([brandId])
   @@index([isBestseller])
   @@index([isFeatured])
+  @@index([searchVector], type: Gin)
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "Product_name_trgm_idx", type: Gin)
+  @@index([sku(ops: raw("gin_trgm_ops"))], map: "Product_sku_trgm_idx", type: Gin)
 }
 
 model ProductImage {
@@ -161,6 +171,7 @@ model Banner {
   imageUrl       String
   mobileImageUrl String?
   href           String
+  ctaLabel       String? // SERVICE3 button text e.g. "Track Now"
   position       Int
   isActive       Boolean    @default(true)
 }
@@ -201,3 +212,168 @@ model Rfq {
   message   String
   createdAt DateTime @default(now())
 }
+
+// ─── Phase 5: accounts, cart, orders (SPEC §3) ───────────────────────────────
+
+/** Signs in with an Indian mobile number + OTP (Auth.js credentials, JWT sessions). */
+model User {
+  id          String    @id @default(cuid())
+  phone       String    @unique // 10 digits, no +91
+  name        String?
+  email       String?
+  /** Last GSTIN / business name used at checkout, to prefill the next one. */
+  gstin       String?
+  companyName String?
+  createdAt   DateTime  @default(now())
+  addresses   Address[]
+  cart        Cart?
+  orders      Order[]
+}
+
+/** One-time login codes. Only a keyed SHA-256 of the code is stored. */
+model OtpCode {
+  id         String    @id @default(cuid())
+  phone      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  phone     String
+  line1     String
+  line2     String?
+  landmark  String?
+  city      String
+  state     String // GST place of supply
+  pincode   String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/** Server copy of a signed-in user's cart; the browser cart (zustand) syncs into it. */
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  cartId    String
+  productId String
+  qty       Int
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([cartId, productId])
+}
+
+enum OrderStatus {
+  PLACED
+  CONFIRMED
+  PACKED
+  SHIPPED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  ONLINE_TEST // payment stub (SPEC §2 /checkout)
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+}
+
+/** INTRA: delivery state is Uttar Pradesh (seller's state) → CGST + SGST. INTER: anywhere else → IGST. */
+enum SupplyType {
+  INTRA
+  INTER
+}
+
+/** Money fields are paise (Int) so the GST split keeps its decimals. Address and lines are snapshots. */
+model Order {
+  id            String        @id @default(cuid())
+  number        String        @unique // TS-YYMMDD-XXXXX
+  userId        String
+  user          User          @relation(fields: [userId], references: [id])
+  status        OrderStatus   @default(PLACED)
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(PENDING)
+  shipName      String
+  shipPhone     String
+  shipLine1     String
+  shipLine2     String?
+  shipLandmark  String?
+  shipCity      String
+  shipState     String
+  shipPincode   String
+  gstin         String?
+  companyName   String?
+  supplyType    SupplyType
+  itemsMrp      Int
+  discount      Int
+  subtotal      Int // GST inclusive
+  taxable       Int
+  cgst          Int
+  sgst          Int
+  igst          Int
+  shipping      Int
+  total         Int
+  createdAt     DateTime      @default(now())
+  items         OrderItem[]
+  events        OrderEvent[]
+
+  @@index([userId, createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  name      String
+  slug      String
+  sku       String
+  hsnCode   String
+  unit      String
+  imageUrl  String?
+  qty       Int
+  unitPrice Int // paise, GST inclusive, after bulk tier
+  mrp       Int // paise per unit
+  gstRate   Int
+  taxable   Int
+  gst       Int
+  lineTotal Int
+
+  @@index([orderId])
+}
+
+/** Status timeline for /track-order. */
+model OrderEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  createdAt DateTime    @default(now())
+
+  @@index([orderId, createdAt])
+}
+

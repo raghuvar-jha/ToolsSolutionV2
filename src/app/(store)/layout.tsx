@@ -1,3 +1,6 @@
+import { SessionProvider } from "next-auth/react";
+
+import { CartSync } from "@/components/CartSync";
 import { StoreHydrator } from "@/components/StoreHydrator";
 import { CategoryRail } from "@/components/layout/CategoryRail";
 import { Footer } from "@/components/layout/Footer";
@@ -8,8 +11,9 @@ import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 
 export default function StoreLayout({ children }: LayoutProps<"/">) {
   return (
-    <>
+    <SessionProvider>
       <StoreHydrator />
+      <CartSync />
       <PromoStrip />
       <Header />
       <CategoryRail />
@@ -17,6 +21,6 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
       <ValueProps />
       <Footer />
       <WhatsAppFab />
-    </>
+    </SessionProvider>
   );
 }

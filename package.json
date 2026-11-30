@@ -15,7 +15,8 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed/index.ts",
     "db:reset": "prisma migrate reset --force && pnpm db:seed",
-    "images:check": "tsx scripts/images-check.ts"
+    "images:check": "tsx scripts/images-check.ts",
+    "capture:pages": "tsx scripts/capture-pages.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
@@ -25,6 +26,7 @@
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.82.0",
     "next": "16.4.6",
+    "next-auth": "5.0.0-beta.32",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",

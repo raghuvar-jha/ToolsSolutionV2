@@ -6,6 +6,8 @@ export type SeedBanner = {
   imageUrl: string;
   mobileImageUrl: string | null;
   href: string;
+  /** Button text, SERVICE3 only (DESIGN.md §5.9). */
+  ctaLabel: string | null;
   position: number;
 };
 
@@ -17,10 +19,19 @@ const hero = (key: string, position: number, title: string, subtitle: string, hr
   imageUrl: `/images/banners/hero/${key}.webp`,
   mobileImageUrl: `/images/banners/hero/${key}-mobile.webp`,
   href,
+  ctaLabel: null,
   position,
 });
 
-const tile = (slot: "PROMO4" | "SERVICE3", key: string, position: number, title: string, subtitle: string, href: string): SeedBanner => ({
+const tile = (
+  slot: "PROMO4" | "SERVICE3",
+  key: string,
+  position: number,
+  title: string,
+  subtitle: string,
+  href: string,
+  ctaLabel: string | null = null,
+): SeedBanner => ({
   id: `banner-${slot.toLowerCase()}-${key}`,
   slot,
   title,
@@ -28,6 +39,7 @@ const tile = (slot: "PROMO4" | "SERVICE3", key: string, position: number, title:
   imageUrl: `/images/banners/${slot.toLowerCase()}/${key}.webp`,
   mobileImageUrl: null,
   href,
+  ctaLabel,
   position,
 });
 
@@ -44,7 +56,8 @@ export const banners: SeedBanner[] = [
   tile("PROMO4", "polycab-wires", 3, "Polycab House Wires", "FR wires from ₹1,090", "/c/house-wires"),
   tile("PROMO4", "cordless-kits", 4, "Cordless Combo Kits", "From ₹21,990", "/c/cordless-combo-kits"),
 
-  tile("SERVICE3", "gst-credit", 1, "Easy GST Credit for Your Business", "Every order ships with a GST invoice so you can claim input tax credit.", "/rfq"),
-  tile("SERVICE3", "brand-store", 2, "Tools Solutions Brand Store", "Bosch, Magicut, KPT, XPS and 20 more brands in one place.", "/brands/magicut"),
-  tile("SERVICE3", "track-order", 3, "Track Order", "Live status of your shipment, from our Noida warehouse to your site.", "/track-order"),
+  // One-line titles and two-line subtitles at 1440, like 08-service-banners.png.
+  tile("SERVICE3", "gst-credit", 1, "Easy GST Credit", "GST invoice on every order for full input tax credit.", "/rfq", "Request Quote"),
+  tile("SERVICE3", "brand-store", 2, "TS Brand Store", "Bosch, Magicut, KPT, XPS and 20 more brands in one place.", "/brands/magicut", "Explore Store"),
+  tile("SERVICE3", "track-order", 3, "Track Order", "Live status from our Noida warehouse to your site.", "/track-order", "Track Now"),
 ];

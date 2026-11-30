@@ -16,8 +16,8 @@
   --color-success:    #008236;  /* rating badge bg, % OFF, "Starting From", WhatsApp */
   --color-star:       #f97316;  /* review stars */
   --color-star-empty: #d1d5db;
-  --color-tag-bg:     #fff1c2;  /* review tag chip */
-  --color-tag-fg:     #c27c0e;
+  --color-tag-bg:     #f9eccd;  /* review tag chip (sampled, 11-customer-reviews.png) */
+  --color-tag-fg:     #8d6302;  /* reference #e3a003 is 1.9:1 on tag-bg; darkened to 4.57:1 (WCAG AA) */
   --color-new-badge:  #facc15;
 
   /* Neutrals */
@@ -42,6 +42,9 @@
   /* Font — see §3 */
   --font-sans: var(--font-roboto), system-ui, sans-serif;
 
+  /* Breakpoints: DESIGN.md §4 (2xl is the 1440 reference width, not Tailwind's default 1536) */
+  --breakpoint-2xl: 90rem;
+
   /* Radii */
   --radius-xs: 2px;   /* rating badge */
   --radius-sm: 4px;   /* buttons, chips, inputs, pills */
@@ -52,7 +55,7 @@
   --shadow-card: 0 1px 4px rgb(16 24 40 / 0.06);
   --shadow-card-hover: 0 6px 18px rgb(16 24 40 / 0.12);
   --shadow-rail: 0 2px 6px rgb(16 24 40 / 0.06);
-  --shadow-arrow: 0 2px 8px rgb(16 24 40 / 0.18);
+  --shadow-arrow: 0 2px 16px rgb(16 24 40 / 0.14);   /* 07-bestsellers.png: soft ~9px halo */
 }
 
 .bg-brand-gradient { background: linear-gradient(90deg, #162559 0%, #1c398e 45%, #2a7af7 100%); }

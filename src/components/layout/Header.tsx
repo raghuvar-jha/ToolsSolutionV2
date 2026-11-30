@@ -1,35 +1,15 @@
-import { CircleUser, Search, Truck } from "lucide-react";
+import { Truck } from "lucide-react";
 import Link from "next/link";
 
+import { AccountMenu } from "./AccountMenu";
 import { CartLink } from "./CartLink";
 import { HeaderMenu } from "./HeaderMenu";
 import { LocationPicker } from "./LocationPicker";
 import { Logo } from "./Logo";
+import { SearchBox } from "./SearchBox";
 
 const action =
   "flex items-center gap-3 text-sm text-ink-700 hover:text-brand-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500";
-
-function SearchBar({ className = "" }: { className?: string }) {
-  return (
-    <form action="/search" role="search" className={`flex h-10 ${className}`}>
-      <input
-        type="search"
-        name="q"
-        placeholder="Search Product, Category, Brand..."
-        aria-label="Search products, categories and brands"
-        autoComplete="off"
-        className="h-full min-w-0 flex-1 rounded-l-md border border-r-0 border-line-strong bg-white px-4 text-sm text-ink-900 placeholder:text-ink-500 focus:border-brand-500 focus:outline-none"
-      />
-      <button
-        type="submit"
-        aria-label="Search"
-        className="flex h-full w-[60px] shrink-0 items-center justify-center rounded-r-md bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-      >
-        <Search aria-hidden size={20} />
-      </button>
-    </form>
-  );
-}
 
 /**
  * DESIGN.md §5.2. Sticky under the promo strip, which scrolls away.
@@ -45,13 +25,10 @@ export function Header() {
         <div className="ml-4 shrink-0 lg:w-[178px]">
           <LocationPicker />
         </div>
-        <SearchBar className="ml-4 max-w-[564px] min-w-0 flex-1 lg:ml-0" />
+        <SearchBox className="ml-4 max-w-[564px] min-w-0 flex-1 lg:ml-0" />
         <div className="ml-auto flex items-center pl-6 xl:mr-[11px] xl:pl-0">
           <nav aria-label="Account" className="flex items-center gap-5 lg:gap-6 xl:gap-[50px]">
-            <Link href="/login" className={action} aria-label="Login Now">
-              <CircleUser aria-hidden size={22} />
-              <span className="hidden lg:inline">Login Now</span>
-            </Link>
+            <AccountMenu className={action} labelClassName="hidden lg:inline" />
             <Link href="/track-order" className={action} aria-label="Track Order">
               <Truck aria-hidden size={22} />
               <span className="hidden xl:inline">Track Order</span>
@@ -73,7 +50,7 @@ export function Header() {
             <HeaderMenu />
           </div>
         </div>
-        <SearchBar />
+        <SearchBox />
         <LocationPicker compact />
       </div>
     </header>
