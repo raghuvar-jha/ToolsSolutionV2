@@ -163,7 +163,7 @@ export async function getStoreBrands(limit = 9): Promise<{ slug: string; name: s
 export type ShowcaseBlock = {
   slug: string;
   name: string;
-  brands: { slug: string; name: string; logoUrl: string }[];
+  brands: { slug: string; name: string; logoUrl: string | null }[];
   tiles: { slug: string; name: string; imageUrl: string | null }[];
   products: ProductCardData[];
 };
@@ -227,4 +227,40 @@ export async function getFeaturedReviews(limit = 8): Promise<HomeReview[]> {
     take: limit,
     select: { id: true, author: true, rating: true, body: true, tag: true },
   });
+}
+
+export type TrendingCategory = { slug: string; name: string; imageUrl: string | null };
+
+/** "Trending Categories" on the 404 page (DESIGN.md §11.1): the first six home showcase categories. */
+export async function getTrendingCategories(limit = 6): Promise<TrendingCategory[]> {
+  "use cache";
+  cacheLife(HOME_CACHE);
+  cacheTag("home");
+
+  return prisma.category.findMany({
+    where: { parentId: null, showcaseOrder: { not: null } },
+    orderBy: { showcaseOrder: "asc" },
+    take: limit,
+    select: { slug: true, name: true, imageUrl: true },
+  });
+}
+
+export type HomeCertificate = { id: string; title: string; issuer: string; imageUrl: string; validity: string };
+
+const IST_DATE = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+
+/** Certifications (DESIGN.md §5.13): the client's dealer certificates in position order, validity pre-formatted (no client-side date work). */
+export async function getCertificates(): Promise<HomeCertificate[]> {
+  "use cache";
+  cacheLife(HOME_CACHE);
+  cacheTag("home");
+
+  const rows = await prisma.certificate.findMany({ orderBy: { position: "asc" } });
+  return rows.map((c) => ({
+    id: c.id,
+    title: c.title,
+    issuer: c.issuer,
+    imageUrl: c.imageUrl,
+    validity: `${IST_DATE.format(c.validFrom)} – ${IST_DATE.format(c.validTo)}`,
+  }));
 }

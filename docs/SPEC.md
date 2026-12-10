@@ -223,40 +223,40 @@ Seed is split by entity in `prisma/seed/data/*.ts` and is idempotent (upsert by 
 | Entity | Count |
 |---|---|
 | Top categories | 10 (with railOrder and showcaseOrder) |
-| Sub-categories | 4–6 per top category (≈50) |
+| Sub-categories | 4–8 per top category (45–55; currently 55) |
 | Brands | 24 |
-| Products | **≥ 12 per top category, 140 total**, each with 1–4 images, 6–10 specs and 2–3 price tiers |
+| Products | **≥ 12 per top category, 148 total**, each with 1 transparent photo, 6–10 specs and 2–3 price tiers. The catalogue is the client's own listing (toolssolutions.in / its IndiaMART store: Magicut annular and broach cutters, Addison drills, reamers, taps, milling cutters and tool bits, Bosch GSB 600 / GWS 600, Taparia and Jhalani kits, P-Tech clamps, socket screws) plus similar products to fill the other categories |
 | Reviews | 3–8 per bestseller product + 10 featured home reviews |
 | Cities | 15: Delhi-NCR, Noida, Gurugram, Bengaluru, Chennai, Mumbai, Pune, Ahmedabad, Hyderabad, Kolkata, Lucknow, Jaipur, Chandigarh, Indore, Coimbatore |
 | City categories | 10 per city |
-| Banners | 5 HERO, 4 PROMO4, 3 SERVICE3 |
+| Banners | 3 HERO (client-supplied artwork), 4 PROMO4, 3 SERVICE3 |
 | Certificates | 3 (Magicut Dealer ×2, XPS Dealer) |
 | Popular search groups | 16, 6–8 links each |
 
 ### 5.2 Category tree
-- **Cutting & Drilling**: Annular Cutters, TCT Hole Saws, HSS Drill Bits, Core Cutters, Taps & Dies, Reamers
+- **Cutting & Drilling**: Annular Cutters, TCT Hole Saws, HSS Drill Bits, Core Cutters, Taps & Dies, Reamers, Milling Cutters, Tool Bits & Holders
 - **Power Tools**: Drills, Angle Grinders, Impact Drivers, Rotary Hammers, Cordless Combo Kits, Circular Saws
 - **Measuring & Inspection**: Micrometers, Vernier Calipers, Dial Indicators, Height Gauges, Measuring Tapes, Laser Distance Meters
-- **Hand Tools**: Spanners & Wrenches, Pliers, Screwdrivers, Socket Sets, Hammers, Tool Kits
+- **Hand Tools**: Spanners & Wrenches, Pliers, Screwdrivers, Socket Sets, Hammers, Tool Kits, Saws & Blades
 - **Safety Supplies**: Safety Shoes, Safety Helmets, Safety Gloves, Safety Goggles, Respiratory Masks
-- **Clamping & Workholding**: Bench Vices, Drill Machine Vices, C-Clamps, Toggle Clamps, Magnetic Bases
+- **Clamping & Workholding**: Bench Vices, Drill Machine Vices, C-Clamps, Toggle Clamps, Magnetic Bases, Clamping Studs & T-Bolts, Socket Screws & Fasteners
 - **Abrasives**: Cutting Wheels, Grinding Wheels, Flap Discs, Sanding Belts
 - **Welding**: Welding Machines, Electrodes, Welding Helmets, Welding Accessories
 - **Electricals**: House Wires, Extension Boards, MCBs, Batteries
 - **Pneumatics**: Air Compressors, Air Impact Wrenches, Spray Guns, Pneumatic Fittings
 
 ### 5.3 Brands
-Bosch, Dewalt, Makita, Stanley, Black+Decker, Magicut, KPT, XPS, Insize, Mitutoyo, Yamayo, Taparia, Eastman, Jhalani, Karam, Udyogi, 3M, Venus, Norton, Cumi, Ador, Esab, Polycab, Ingco.
+Bosch, Dewalt, Makita, Stanley, Addison, Magicut, KPT, XPS, Insize, Mitutoyo, LPS, Taparia, P-Tech, Jhalani, Karam, Udyogi, 3M, Unbrako, Norton, Cumi, Ador, Esab, Polycab, Ingco. (Addison, LPS, P-Tech and Unbrako are brands the client distributes.)
 Partners (`isPartner`): Bosch, Magicut, KPT, XPS, Insize, Dewalt.
 
 ### 5.4 Product naming and pricing rules
 - **Name pattern (Moglix-long):** `{Brand} {Model} {Key spec} {Product type} {Pack}`. Examples:
-  - `Magicut 22x50mm HSS Annular Cutter with Weldon Shank, Pack of 1`
-  - `Bosch GSB 550 Professional 13mm 550W Impact Drill Machine`
-  - `Insize 3203-25A 0-25mm Outside Micrometer with 0.01mm Resolution`
-  - `Bosch GWS 600 Professional 100mm 670W Angle Grinder`
-  - `KPT 38x50mm TCT Annular Cutter for Rail & Steel Plate`
-  - `Karam FS 05 Steel Toe PU Sole Black Safety Shoes, Size 8`
+  - `Magicut TSS-12X35 12mm x 35mm TCT Annular Cutter, Weldon Shank`
+  - `Addison HSS Parallel Shank Drill Set 1-13mm, 25 Pcs`
+  - `Bosch GSB 600 600W 13mm Impact Drill Kit`
+  - `Bosch GWS 600 670W 100mm Angle Grinder`
+  - `Unbrako M8 x 25mm Socket Head Cap Screw, 12.9 Grade, Box of 100`
+  - `Karam FS 61 Steel Toe Safety Shoes, Black`
 - **Price:** realistic Indian street prices (₹149 – ₹48,999). `mrp = price / (1 - d)` with discount `d` between 8% and 69%, rounded to end in 9 or 0.
 - **Price tiers:** qty 10 → −4%, qty 50 → −8%, qty 100 → −12%.
 - **Ratings:** 3.9–5.0, counts 1–240. Bestsellers ≥ 4.3.
@@ -267,10 +267,19 @@ Partners (`isPartner`): Bosch, Magicut, KPT, XPS, Insize, Dewalt.
 
 ### 5.5 Images (no placeholders)
 Use them in this order of preference:
-1. **Client photos.** Tools Solutions already has product shots (annular cutter, drill, micrometer, grinder in their current site). Put them in `public/images/products/` named `{sku}.webp`.
+1. **Client photos.** The client's own listing photos live in `scripts/art/ts-photos/` and are cut out to `public/images/products/ts/{key}.webp`; a product uses one through `img: "{key}"` in its seed entry.
 2. **Manufacturer press images** that the client is an authorised dealer for (Magicut, KPT, XPS, Bosch). Use only with the client's confirmation.
 3. **Generated product renders** (AI image tool, white background, studio lighting) for any gaps, stored locally. Never hot-link.
 The seed must reference only files that exist. Add a `pnpm images:check` script that fails if any `imageUrl` in the seed is missing on disk.
+- `pnpm images:prompts [--all|--group=…|--missing]` prints every image's size, format, style reference and design prompt from the seed and writes `docs/IMAGE-PROMPTS.md` + `docs/image-prompts.json`.
+- `pnpm images:import <folder> [--dry-run] [--force]` converts files named after their target (`annular-cutter.png`, `power-pixel.png`, `bosch.svg`…) to the exact size/format and writes them into `public/images/`.
+- `pnpm images:icons` renders the 12 category rail icons from `scripts/art/category-icons.ts` (original SVG art, Moglix rail style) to 96×96 WebP.
+- **Product photos are transparent** 800×800 WebP cut-outs (alpha channel, product trimmed and centred with a 7% margin), made by `pnpm images:cutout` (`scripts/images-cutout.py`, rembg; set `TS_REMBG_PYTHON` to a virtualenv with `rembg[cpu]` and `pillow`). Sources: `scripts/art/ts-photos/` → `/images/products/ts/`, and the cached Commons originals listed in `scripts/art/product-photos.json` → `/images/products/shared/`.
+- **Shared product photos** (`prisma/seed/data/products/shared-images.ts`, `/images/products/shared/{key}.webp`): one photo per sub-category (or sub-category group), used by products that have no client photo of their own. `pnpm db:seed` prunes products, categories, brands, banners and certificates no longer in the seed (it refuses to delete a product that is on an order).
+- Categories need only **10 images** (`/images/categories/{top}.webp`); sub-category tiles reuse the photo of their first product.
+- `pnpm db:seed` writes an image path (brand logo, category icon / image) only when the file exists in `public/`, otherwise `null`, so the site never requests a missing file (Next logs those as "internal image response failed"). Re-run the seed after adding images. `Brand.logoUrl` is nullable for this (migration `brand_logo_optional`).
+- `pnpm images:photos` downloads the Commons originals (commercial-use licences only; cached in `node_modules/.cache/ts-photos`), builds the category and banner images from them and writes `docs/IMAGE-CREDITS.md`; it no longer writes product files (run `pnpm images:cutout` after it). Banner and category squares are filled: near-square photos are cropped to the frame, long tools are shown whole over a blurred copy of the photo. Category rail icons are drawn (`pnpm images:icons`).
+- Never download from Moglix. Brand logos and dealer certificates are the real files only, never generated.
 
 ## 6. Content
 `src/content/seo-home.mdx`: about 700 words of original copy that mirrors the Moglix SEO block structure (intro, top-selling categories with bold leads, brands, offers and coupons: GST invoice, bulk pricing, RFQ, payment options, why buy from Tools Solutions, app/WhatsApp). Mention Noida, pan-India delivery, the authorised-dealer status and GST invoicing.
@@ -296,4 +305,12 @@ The seed must reference only files that exist. Add a `pnpm images:check` script 
 ## 8. Visual QA workflow
 1. Reference screenshots live in `docs/design/` (1440 wide, DPR 1).
 2. `/dev/compare?ref=07-bestsellers.png&section=bestsellers` renders the live section with the reference absolutely positioned on top, with an opacity slider, a difference blend toggle and an x/y nudge.
-3. `pnpm test:visual` uses Playwright to screenshot each `[data-section]` at 1440 and save it to `tests/visual/__out__/`, so you can compare side by side with the references. A pixel diff isn't used because the colours intentionally differ.
+3. `pnpm test:visual` uses Playwright to screenshot each `[data-section]` on every storefront page (home, PLP, search, brand, PDP, login, track order, RFQ, 404, cart) at **1440 and 390**, plus a full page per route, into `tests/visual/__out__/<width>/<page>/`. Open `tests/visual/__out__/index.html` for a contact sheet that sets each 1440 capture beside its `docs/design` reference. A pixel diff isn't used because the colours intentionally differ.
+4. `pnpm test:e2e` (Playwright, 1440): every DESIGN.md §1 home section renders in order (sections not built yet are listed as `fixme`), no hydration errors, no horizontal scroll at 390; header search → `/search` → PDP → add to cart → cart → login gate → checkout (new address, COD) → order confirmation, with the stored order checked for the UP CGST/SGST split; and the 404 (status, chrome, search box, trending categories).
+   - Login uses an OTP the test writes itself (same HMAC as `lib/otp.ts`, so it needs `AUTH_SECRET`) and signs in through the Auth.js credentials endpoint, because production builds never log OTPs. A random test mobile is used per run, and `afterAll` restores stock and deletes the order, user and OTP rows.
+   - Both suites build and start a production server on port 3100 (`PW_SKIP_BUILD=1` reuses the last build). Set `PW_BASE_URL` to run them against a deployment instead. Run them against the Neon `dev` branch, not `main`.
+
+## 9. Deployment (Vercel + Neon `main`)
+- `vercel.json` pins functions to **`sin1`** (Singapore), next to the Neon database (`ap-southeast-1`). `postinstall` runs `prisma generate`.
+- Production env (Vercel → Settings → Environment Variables, *Production*): `DATABASE_URL` (Neon `main`, pooled) · `DIRECT_URL` (Neon `main`, direct) · `AUTH_SECRET` (new, not the dev one) · `NEXT_PUBLIC_SITE_URL` (`https://toolssolutions.in`) · `NEXT_PUBLIC_WHATSAPP_NUMBER` · `NEXT_PUBLIC_SUPPORT_EMAIL` · `SMS_PROVIDER=msg91` + `MSG91_AUTH_KEY` + `MSG91_OTP_TEMPLATE_ID` (without them production login refuses to send OTPs) · `ENABLE_EXPERIMENTAL_COREPACK=1` (so Vercel uses the `packageManager` pnpm). Leave `PAYMENTS_TEST_MODE` unset. Preview deployments use the Neon `dev` branch values.
+- Schema changes reach `main` with `pnpm db:deploy` (`prisma migrate deploy`) run against `main`'s `DIRECT_URL` before the deploy that needs them; the build never migrates.

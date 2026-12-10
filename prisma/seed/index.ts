@@ -2,7 +2,8 @@
  * pnpm db:seed — idempotent seed for docs/SPEC.md §5.
  * Every row is upserted on a natural key (slug, sku, composite id) or a deterministic id, so
  * re-running updates in place. Child rows of seeded products (images, specs, price tiers) and
- * the link tables are replaced as a set so removed entries don't linger.
+ * the link tables are replaced as a set, and products / categories no longer in the seed data
+ * are pruned, so removed entries don't linger.
  */
 import "./env";
 
@@ -16,7 +17,7 @@ import { categoryIconUrl, categoryImageUrl, railCollections, topCategories } fro
 import { certificates } from "./data/certificates";
 import { cities, cityCategorySlugs } from "./data/cities";
 import { popularSearchGroups } from "./data/popularSearches";
-import { products } from "./data/products";
+import { products, subCategoryImageUrl } from "./data/products";
 import { reviews } from "./data/reviews";
 import { collectImageRefs } from "./images";
 import { validateSeedData } from "./validate";
@@ -32,6 +33,9 @@ async function inBatches<T, R>(items: readonly T[], fn: (item: T) => Promise<R>)
   return out;
 }
 
+/** SPEC §5.5: the seed only references image files that exist in public/; missing ones stay null so the UI shows its fallback. */
+const ifExists = (url: string) => (existsSync(path.join(process.cwd(), "public", url)) ? url : null);
+
 const idMap = (rows: { id: string; slug: string }[]) => new Map(rows.map((r) => [r.slug, r.id]));
 const need = (map: Map<string, string>, key: string, what: string) => {
   const id = map.get(key);
@@ -41,7 +45,7 @@ const need = (map: Map<string, string>, key: string, what: string) => {
 
 async function seedBrands() {
   const rows = await inBatches(brands, (b) => {
-    const data = { name: b.name, logoUrl: brandLogoUrl(b.slug), isPartner: b.isPartner };
+    const data = { name: b.name, logoUrl: ifExists(brandLogoUrl(b.slug)), isPartner: b.isPartner };
     return prisma.brand.upsert({ where: { slug: b.slug }, create: { slug: b.slug, ...data }, update: data });
   });
   return idMap(rows);
@@ -53,8 +57,8 @@ async function seedCategories() {
       ...topCategories.map((t) => ({
         slug: t.slug,
         name: t.name,
-        iconUrl: categoryIconUrl(t.slug),
-        imageUrl: categoryImageUrl(t.slug),
+        iconUrl: ifExists(categoryIconUrl(t.slug)),
+        imageUrl: ifExists(categoryImageUrl(t.slug)),
         railOrder: t.railOrder,
         showcaseOrder: t.showcaseOrder,
         isNew: false,
@@ -63,7 +67,7 @@ async function seedCategories() {
       ...railCollections.map((c) => ({
         slug: c.slug,
         name: c.name,
-        iconUrl: categoryIconUrl(c.slug),
+        iconUrl: ifExists(categoryIconUrl(c.slug)),
         imageUrl: null,
         railOrder: c.railOrder,
         showcaseOrder: null,
@@ -78,7 +82,7 @@ async function seedCategories() {
   const subs = await inBatches(
     topCategories.flatMap((t) => t.children.map((c) => ({ ...c, parentId: need(topIds, t.slug, "category") }))),
     (c) => {
-      const data = { name: c.name, imageUrl: categoryImageUrl(c.slug), iconUrl: null, parentId: c.parentId, railOrder: null, showcaseOrder: null, isNew: false };
+      const data = { name: c.name, imageUrl: ifExists(subCategoryImageUrl(c.slug)), iconUrl: null, parentId: c.parentId, railOrder: null, showcaseOrder: null, isNew: false };
       return prisma.category.upsert({ where: { slug: c.slug }, create: { slug: c.slug, ...data }, update: data });
     },
   );
@@ -179,6 +183,50 @@ async function seedContent() {
   ]);
 }
 
+/**
+ * Deletes products, categories, brands, banners and certificates that are no longer in the seed data (with their
+ * reviews, city and brand links; images, specs, tiers and cart lines cascade). A product that is on an order is
+ * never deleted: the seed stops and names it instead.
+ */
+async function pruneStale() {
+  const staleProducts = await prisma.product.findMany({ where: { sku: { notIn: products.map((p) => p.sku) } }, select: { id: true, sku: true } });
+  const ids = staleProducts.map((p) => p.id);
+  if (ids.length) {
+    const ordered = await prisma.orderItem.findMany({ where: { productId: { in: ids } }, distinct: ["productId"], select: { sku: true } });
+    if (ordered.length) throw new Error(`Can't prune products that are on orders: ${ordered.map((o) => o.sku).join(", ")}`);
+    await prisma.$transaction([prisma.review.deleteMany({ where: { productId: { in: ids } } }), prisma.product.deleteMany({ where: { id: { in: ids } } })]);
+  }
+
+  const keep = [...topCategories.flatMap((t) => [t.slug, ...t.children.map((c) => c.slug)]), ...railCollections.map((c) => c.slug)];
+  const staleCats = await prisma.category.findMany({ where: { slug: { notIn: keep } }, select: { id: true, parentId: true } });
+  const catIds = staleCats.map((c) => c.id);
+  if (catIds.length) {
+    await prisma.$transaction([
+      prisma.cityCategory.deleteMany({ where: { categoryId: { in: catIds } } }),
+      prisma.categoryBrand.deleteMany({ where: { categoryId: { in: catIds } } }),
+      // Children before parents (self-relation without cascade).
+      prisma.category.deleteMany({ where: { id: { in: staleCats.filter((c) => c.parentId).map((c) => c.id) } } }),
+      prisma.category.deleteMany({ where: { id: { in: catIds } } }),
+    ]);
+  }
+  // Stale brands: their products were pruned above, so only their category links remain.
+  const staleBrands = await prisma.brand.findMany({ where: { slug: { notIn: brands.map((b) => b.slug) } }, select: { id: true } });
+  const brandIds = staleBrands.map((b) => b.id);
+  if (brandIds.length) {
+    await prisma.$transaction([
+      prisma.categoryBrand.deleteMany({ where: { brandId: { in: brandIds } } }),
+      prisma.brand.deleteMany({ where: { id: { in: brandIds } } }),
+    ]);
+  }
+  const { count: bans } = await prisma.banner.deleteMany({ where: { id: { notIn: banners.map((b) => b.id) } } });
+  const { count: certs } = await prisma.certificate.deleteMany({ where: { id: { notIn: certificates.map((c) => c.id) } } });
+  if (ids.length || catIds.length || brandIds.length || bans || certs) {
+    console.log(
+      `Pruned ${ids.length} products, ${catIds.length} categories, ${brandIds.length} brands, ${bans} banners and ${certs} certificates no longer in the seed.`,
+    );
+  }
+}
+
 async function printCounts() {
   const counts = {
     Category: await prisma.category.count(),
@@ -214,6 +262,7 @@ async function main() {
   await seedReviews(productIds);
   await seedCities(categoryIds);
   await seedContent();
+  await pruneStale();
   console.log(`Seeded in ${((Date.now() - started) / 1000).toFixed(1)}s\n`);
   await printCounts();
 

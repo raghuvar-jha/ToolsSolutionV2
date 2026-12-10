@@ -11,13 +11,14 @@ export type SeedBanner = {
   position: number;
 };
 
-const hero = (key: string, position: number, title: string, subtitle: string, href: string): SeedBanner => ({
+/** `art` is the artwork file (client-supplied for the hero); slides may share one. */
+const hero = (key: string, art: string, position: number, title: string, subtitle: string, href: string): SeedBanner => ({
   id: `banner-hero-${key}`,
   slot: "HERO",
   title,
   subtitle,
-  imageUrl: `/images/banners/hero/${key}.webp`,
-  mobileImageUrl: `/images/banners/hero/${key}-mobile.webp`,
+  imageUrl: `/images/banners/hero/${art}.webp`,
+  mobileImageUrl: `/images/banners/hero/${art}-mobile.webp`,
   href,
   ctaLabel: null,
   position,
@@ -43,13 +44,12 @@ const tile = (
   position,
 });
 
-/** SPEC §5.1: 5 HERO (title/subtitle feed the hero tab bar), 4 PROMO4, 3 SERVICE3 (DESIGN.md §5.9). */
+/** SPEC §5.1: 3 HERO (title/subtitle feed the hero tab bar), 4 PROMO4, 3 SERVICE3 (DESIGN.md §5.9). */
 export const banners: SeedBanner[] = [
-  hero("black-friday", 1, "BLACK FRIDAY SALE", "Upto ₹4000 OFF", "/c/power-tools"),
-  hero("power-tools-fest", 2, "POWER TOOLS FEST", "Min. 25% OFF", "/c/power-tools"),
-  hero("bulk-deals", 3, "BULK BUY DEALS", "Extra 12% on 100+ Qty", "/rfq"),
-  hero("measure-right", 4, "MEASURE RIGHT", "Calipers from ₹1,290", "/c/measuring-inspection"),
-  hero("safety-week", 5, "SAFETY WEEK", "PPE from ₹149", "/c/safety-supplies"),
+  // Client-supplied artwork (cropped from the client's screenshot): all three slides use the Power Pixel banner.
+  hero("power-pixel-cctv", "power-pixel", 1, "POWER PIXEL CCTV", "We are always watching", "/rfq"),
+  hero("power-pixel-solar", "power-pixel", 2, "SOLAR CCTV CAMERAS", "Ask for the best price", "/rfq"),
+  hero("power-pixel-ptz", "power-pixel", 3, "MULTI-LENS PTZ CAMERAS", "Bulk quotes in 1 hour", "/rfq"),
 
   tile("PROMO4", "magicut-cutters", 1, "Magicut Annular Cutters", "Upto 41% OFF", "/brands/magicut"),
   tile("PROMO4", "welding-essentials", 2, "Welding Essentials", "Electrodes from ₹649", "/c/welding"),

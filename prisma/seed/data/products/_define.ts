@@ -1,4 +1,5 @@
 import { type BrandSlug, brands } from "../brands";
+import { clientImageUrl, productImageFor } from "./shared-images";
 import type { SubCategorySlug, SubCategorySlugOf, TopCategorySlug } from "../categories";
 
 /** Shared rules for every product of one sub-category (SPEC §5.4). */
@@ -30,7 +31,6 @@ export type ProductInput<S extends string> = {
   specs: readonly string[];
   /** [ratingAvg, ratingCount] */
   rating: readonly [number, number];
-  images: 1 | 2 | 3 | 4;
   unit?: string;
   moq?: number;
   warrantyMonths?: number | null;
@@ -38,6 +38,8 @@ export type ProductInput<S extends string> = {
   best?: true;
   featured?: true;
   h24?: true;
+  /** The client's own listing photo, /images/products/ts/{img}.webp. Without it the sub-category's shared photo is used. */
+  img?: string;
 };
 
 export type SeedProduct = {
@@ -93,8 +95,6 @@ const TIERS = [
 ] as const;
 const HIGH_TICKET = 15000;
 
-export const productImageUrl = (sku: string, n: number) =>
-  `/images/products/${sku}${n === 1 ? "" : `-${n}`}.webp`;
 
 /** Deterministic stock so re-running the seed doesn't churn values. */
 function stockFor(sku: string, price: number): number {
@@ -148,12 +148,8 @@ function build(top: TopCategorySlug, type: ProductTypeDef, p: ProductInput<strin
     categorySlug: p.sub as SubCategorySlug,
     brandSlug: p.brand,
     specLabelCount: type.specLabels.length,
-    images: Array.from({ length: p.images }, (_, i) => ({
-      id: `${id}-img-${i + 1}`,
-      url: productImageUrl(sku, i + 1),
-      alt: i === 0 ? p.name : `${p.name}, view ${i + 1}`,
-      position: i + 1,
-    })),
+    // The client's own photo where there is one, otherwise the sub-category's shared photo (shared-images.ts).
+    images: [{ id: `${id}-img-1`, url: p.img ? clientImageUrl(p.img) : productImageFor(p.sub), alt: p.name, position: 1 }],
     specs: type.specLabels.map((label, i) => ({
       id: `${id}-spec-${i + 1}`,
       label,

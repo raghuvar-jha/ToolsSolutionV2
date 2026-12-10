@@ -35,7 +35,9 @@ pnpm db:push             # prisma db push (dev)
 pnpm db:migrate          # prisma migrate dev
 pnpm db:seed             # tsx prisma/seed/index.ts
 pnpm db:reset            # drop, migrate and seed
-pnpm test:visual         # playwright screenshots → compare with docs/design
+pnpm test:e2e            # playwright e2e: home sections, search → PDP → cart → checkout, 404
+pnpm test:visual         # playwright screenshots of every data-section at 1440 + 390 → tests/visual/__out__
+pnpm db:deploy           # prisma migrate deploy (run against Neon main before a deploy that needs it)
 ```
 
 ## Folder layout
@@ -49,6 +51,7 @@ src/
   components/
     layout/             PromoStrip, Header, CategoryRail, Footer, ValueProps
     sections/           one file per home section (see DESIGN.md §6)
+    errors/             404 + error views and their illustration (DESIGN.md §11)
     listing/            PLP / brand store / search layout (DESIGN.md §8)
     product/            ProductCard, RatingBadge, Price, ProductCarousel, PDP parts (DESIGN.md §9)
     ui/                 Button, Chip, SectionHeader, ViewAllPill, CarouselArrow

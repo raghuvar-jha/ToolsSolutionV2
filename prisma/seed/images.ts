@@ -16,7 +16,6 @@ export function collectImageRefs(): { url: string; usedBy: string }[] {
   for (const top of topCategories) {
     add(categoryIconUrl(top.slug), `category ${top.slug}`);
     add(categoryImageUrl(top.slug), `category ${top.slug}`);
-    for (const sub of top.children) add(categoryImageUrl(sub.slug), `category ${sub.slug}`);
   }
   for (const p of products) for (const img of p.images) add(img.url, `product ${p.sku}`);
   for (const b of banners) {

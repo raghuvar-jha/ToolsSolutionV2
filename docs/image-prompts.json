@@ -1,0 +1,524 @@
+[
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/24-hrs-delivery.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "24 hrs Delivery: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/ts-express.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "TS Express: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/cutting-drilling.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Cutting & Drilling: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/power-tools.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Power Tools: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/measuring-inspection.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Measuring & Inspection: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/hand-tools.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Hand Tools: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/safety-supplies.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Safety Supplies: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/clamping-workholding.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Clamping & Workholding: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/abrasives.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Abrasives: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/welding.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Welding: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/electricals.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Electricals: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "icon",
+    "file": "/images/icons/categories/pneumatics.webp",
+    "width": 96,
+    "height": 96,
+    "format": "WebP, transparent",
+    "prompt": "Pneumatics: small colourful product cluster icon, transparent background (see scripts/art/category-icons.ts)",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/cutting-drilling.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Cutting & Drilling\" (Annular Cutters, TCT Hole Saws, HSS Drill Bits) on a soft round podium, pale blue #e3eeff backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/power-tools.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Power Tools\" (Drills, Angle Grinders, Impact Drivers) on a soft round podium, mint #e4f4ec backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/measuring-inspection.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Measuring & Inspection\" (Micrometers, Vernier Calipers, Dial Indicators) on a soft round podium, cream #fff2db backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/hand-tools.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Hand Tools\" (Spanners & Wrenches, Pliers, Screwdrivers) on a soft round podium, lavender #ece8ff backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/safety-supplies.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Safety Supplies\" (Safety Shoes, Safety Helmets, Safety Gloves) on a soft round podium, sky #e2f3fb backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/clamping-workholding.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Clamping & Workholding\" (Bench Vices, Drill Machine Vices, C-Clamps) on a soft round podium, blush #fde9ec backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/abrasives.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Abrasives\" (Cutting Wheels, Grinding Wheels, Flap Discs) on a soft round podium, pale blue #e3eeff backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/welding.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Welding\" (Welding Machines, Electrodes, Welding Helmets) on a soft round podium, mint #e4f4ec backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/electricals.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Electricals\" (House Wires, Extension Boards, MCBs) on a soft round podium, cream #fff2db backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "category",
+    "file": "/images/categories/pneumatics.webp",
+    "width": 600,
+    "height": 600,
+    "format": "WebP",
+    "prompt": "Hero product group for \"Pneumatics\" (Air Compressors, Air Impact Wrenches, Spray Guns) on a soft round podium, lavender #ece8ff backdrop, studio light, photoreal, square, no text.",
+    "exists": true
+  },
+  {
+    "group": "hero",
+    "file": "/images/banners/hero/power-pixel.webp",
+    "width": 2816,
+    "height": 594,
+    "format": "WebP",
+    "prompt": "Client-supplied hero artwork (used by \"POWER PIXEL CCTV\"). Replace with the client's own export at 2816×594; do not generate.",
+    "exists": true
+  },
+  {
+    "group": "hero",
+    "file": "/images/banners/hero/power-pixel-mobile.webp",
+    "width": 1200,
+    "height": 500,
+    "format": "WebP",
+    "prompt": "Client-supplied mobile hero artwork. 1200×500, cropped from the same export; do not generate.",
+    "exists": true
+  },
+  {
+    "group": "promo4",
+    "file": "/images/banners/promo4/magicut-cutters.webp",
+    "width": 684,
+    "height": 220,
+    "format": "WebP",
+    "prompt": "Promo banner \"Magicut Annular Cutters\" (Upto 41% OFF). 684×220. Subject: a set of TCT and HSS annular cutters fanned out next to a magnetic drill base. Background: smooth horizontal gradient from deep navy #162559 through #1c398e to royal blue #2a7af7. Left 58%: the banner copy set in Roboto (white bold title, light-blue subtitle, white SHOP NOW chip with arrow), because this artwork covers the site's live text panel. Right 42%: the subject, lit from the left on a soft light pool with subtle rays. No logos, no watermark, no red. Keep the subject 16px clear of the edges.",
+    "exists": true
+  },
+  {
+    "group": "promo4",
+    "file": "/images/banners/promo4/welding-essentials.webp",
+    "width": 684,
+    "height": 220,
+    "format": "WebP",
+    "prompt": "Promo banner \"Welding Essentials\" (Electrodes from ₹649). 684×220. Subject: an inverter MMA welding machine, welding helmet and a bundle of electrodes with a few sparks. Background: smooth horizontal gradient from deep navy #162559 through #1c398e to royal blue #2a7af7. Left 58%: the banner copy set in Roboto (white bold title, light-blue subtitle, white SHOP NOW chip with arrow), because this artwork covers the site's live text panel. Right 42%: the subject, lit from the left on a soft light pool with subtle rays. No logos, no watermark, no red. Keep the subject 16px clear of the edges.",
+    "exists": true
+  },
+  {
+    "group": "promo4",
+    "file": "/images/banners/promo4/polycab-wires.webp",
+    "width": 684,
+    "height": 220,
+    "format": "WebP",
+    "prompt": "Promo banner \"Polycab House Wires\" (FR wires from ₹1,090). 684×220. Subject: neat coils of red, blue and yellow FR house wire with a modular switch plate. Background: smooth horizontal gradient from deep navy #162559 through #1c398e to royal blue #2a7af7. Left 58%: the banner copy set in Roboto (white bold title, light-blue subtitle, white SHOP NOW chip with arrow), because this artwork covers the site's live text panel. Right 42%: the subject, lit from the left on a soft light pool with subtle rays. No logos, no watermark, no red. Keep the subject 16px clear of the edges.",
+    "exists": true
+  },
+  {
+    "group": "promo4",
+    "file": "/images/banners/promo4/cordless-kits.webp",
+    "width": 684,
+    "height": 220,
+    "format": "WebP",
+    "prompt": "Promo banner \"Cordless Combo Kits\" (From ₹21,990). 684×220. Subject: an open cordless combo kit case: drill driver, impact driver, two batteries and charger. Background: smooth horizontal gradient from deep navy #162559 through #1c398e to royal blue #2a7af7. Left 58%: the banner copy set in Roboto (white bold title, light-blue subtitle, white SHOP NOW chip with arrow), because this artwork covers the site's live text panel. Right 42%: the subject, lit from the left on a soft light pool with subtle rays. No logos, no watermark, no red. Keep the subject 16px clear of the edges.",
+    "exists": true
+  },
+  {
+    "group": "service3",
+    "file": "/images/banners/service3/gst-credit.webp",
+    "width": 918,
+    "height": 300,
+    "format": "WebP",
+    "prompt": "Service banner \"Easy GST Credit\" (GST invoice on every order for full input tax credit.). 918×300. Subject: a printed GST tax invoice, calculator and rubber stamp on a desk, clean flat-lay. Left 58% kept completely plain in the card colour #eff6ff (brand-50), because the site draws the title, subtitle and button on top. Right 42%: the illustration on a soft white glow. No text, no logos.",
+    "exists": true
+  },
+  {
+    "group": "service3",
+    "file": "/images/banners/service3/brand-store.webp",
+    "width": 918,
+    "height": 300,
+    "format": "WebP",
+    "prompt": "Service banner \"TS Brand Store\" (Bosch, Magicut, KPT, XPS and 20 more brands in one place.). 918×300. Subject: a tidy retail shelf of branded tool boxes and power tool cartons (no readable logos). Left 58% kept completely plain in the card colour #dbeafe (brand-100), because the site draws the title, subtitle and button on top. Right 42%: the illustration on a soft white glow. No text, no logos.",
+    "exists": true
+  },
+  {
+    "group": "service3",
+    "file": "/images/banners/service3/track-order.webp",
+    "width": 918,
+    "height": 300,
+    "format": "WebP",
+    "prompt": "Service banner \"Track Order\" (Live status from our Noida warehouse to your site.). 918×300. Subject: a delivery van leaving a warehouse dock with a map pin and route line. Left 58% kept completely plain in the card colour #fff2db (tile-3), because the site draws the title, subtitle and button on top. Right 42%: the illustration on a soft white glow. No text, no logos.",
+    "exists": true
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/bosch.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Bosch official logo, centred on transparent, ~80% width. Source from Bosch's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/dewalt.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Dewalt official logo, centred on transparent, ~80% width. Source from Dewalt's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/makita.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Makita official logo, centred on transparent, ~80% width. Source from Makita's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/stanley.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Stanley official logo, centred on transparent, ~80% width. Source from Stanley's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/addison.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Addison official logo, centred on transparent, ~80% width. Source from Addison's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/magicut.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Magicut official logo, centred on transparent, ~80% width. Source from Magicut's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/kpt.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "KPT official logo, centred on transparent, ~80% width. Source from KPT's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/xps.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "XPS official logo, centred on transparent, ~80% width. Source from XPS's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/insize.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Insize official logo, centred on transparent, ~80% width. Source from Insize's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/mitutoyo.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Mitutoyo official logo, centred on transparent, ~80% width. Source from Mitutoyo's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/lps.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "LPS official logo, centred on transparent, ~80% width. Source from LPS's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/taparia.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Taparia official logo, centred on transparent, ~80% width. Source from Taparia's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/p-tech.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "P-Tech official logo, centred on transparent, ~80% width. Source from P-Tech's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/jhalani.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Jhalani official logo, centred on transparent, ~80% width. Source from Jhalani's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/karam.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Karam official logo, centred on transparent, ~80% width. Source from Karam's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/udyogi.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Udyogi official logo, centred on transparent, ~80% width. Source from Udyogi's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/3m.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "3M official logo, centred on transparent, ~80% width. Source from 3M's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/unbrako.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Unbrako official logo, centred on transparent, ~80% width. Source from Unbrako's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/norton.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Norton official logo, centred on transparent, ~80% width. Source from Norton's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/cumi.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Cumi official logo, centred on transparent, ~80% width. Source from Cumi's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/ador.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Ador official logo, centred on transparent, ~80% width. Source from Ador's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/esab.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Esab official logo, centred on transparent, ~80% width. Source from Esab's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/polycab.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Polycab official logo, centred on transparent, ~80% width. Source from Polycab's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "brand",
+    "file": "/images/brands/ingco.png",
+    "width": 200,
+    "height": 200,
+    "format": "PNG, transparent",
+    "prompt": "Ingco official logo, centred on transparent, ~80% width. Source from Ingco's press kit / dealer portal. Do not recreate or generate.",
+    "exists": false
+  },
+  {
+    "group": "certificate",
+    "file": "/images/certificates/ultra-distributor.webp",
+    "width": 1600,
+    "height": 1128,
+    "format": "WebP",
+    "prompt": "Scan of the client's real \"Authorised Distributor: ULTRA range of products\" certificate from Ultra Tools India Pvt Ltd, flat, colour-corrected, cropped to the page. Do not generate.",
+    "exists": true
+  },
+  {
+    "group": "certificate",
+    "file": "/images/certificates/magicut-dealer.webp",
+    "width": 1600,
+    "height": 1128,
+    "format": "WebP",
+    "prompt": "Scan of the client's real \"Certificate of Dealership: MAGICUT range of products\" certificate from Magicut, flat, colour-corrected, cropped to the page. Do not generate.",
+    "exists": true
+  },
+  {
+    "group": "certificate",
+    "file": "/images/certificates/xps-dealer.webp",
+    "width": 1600,
+    "height": 1128,
+    "format": "WebP",
+    "prompt": "Scan of the client's real \"Authorized Dealer: XPS socket, hex products and industrial fasteners\" certificate from Xtra Precision Screws Pvt Ltd, flat, colour-corrected, cropped to the page. Do not generate.",
+    "exists": true
+  }
+]

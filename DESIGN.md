@@ -21,8 +21,8 @@
 | 9 | Category showcase × N | `sections/CategoryShowcase` | white + `surface-muted` box | `09-category-showcase.png` |
 | 10 | Featured Arrivals | `sections/FeaturedArrivals` | white + `surface-muted` box | `10-featured-arrivals.png` |
 | 11 | Our Partners *(client)* | `sections/Partners` | white | `ts-partners.png` |
-| 12 | Certifications *(client)* | `sections/Certifications` | `brand-800` block | `ts-certifications.png` |
-| 13 | Customer Reviews | `sections/CustomerReviews` | white → `brand-50` gradient | `11-customer-reviews.png` |
+| 12 | Customer Reviews | `sections/CustomerReviews` | white → `brand-50` gradient | `11-customer-reviews.png` |
+| 13 | Certifications *(client)* | `sections/Certifications` | `brand-800` block | `ts-certifications.png` |
 | 14 | SEO content | `sections/SeoContent` | white, grey top divider | `12-seo-content.png` |
 | 15 | Popular searches | `sections/PopularSearches` | white, grey top divider | `13-popular-searches.png` |
 | 16 | Value props | `layout/ValueProps` | white, grey top divider | `13-footer.png` (top) + `00-home-full.png` |
@@ -176,7 +176,7 @@ Measured from `01-promo-strip.png` (2.2× capture, CSS px at 1440).
 ### 5.2 Header (64px + 1px line, sticky, white)
 Measured from `02-header.png`. x positions are at a 1440 viewport.
 - Bottom edge **at rest**: 1px `line` border + `shadow-rail` (the reference shows both before scrolling). Sticky at `top: 0`; the promo strip scrolls away above it.
-1. **Logo** box 110 wide, from x 16 (reference logo ink 84×24.5). Interim text wordmark until the client SVG (`/images/brand/logo-dark.svg`) arrives.
+1. **Logo** box 110 wide, from x 16 (reference logo ink 84×24.5). The client's "TS" monogram (`LogoMark`, 28px, traced to a vector from the logo on its IndiaMART store, `currentColor`) + 5px gap + the TOOLS / SOLUTIONS wordmark: `brand-900` / `brand-600` on white, white / `brand-100` on the promo strip. The favicon is the same mark in `brand-900` on white.
 2. **Location block** from x 142, 178 wide (the trailing space is the gap to search): `MapPin` 15px `brand-600` aligned to line 1 · 8px · line 1 "Location not set" / "Deliver to {pincode}" 12/500 ink-700 · line 2 "Select delivery location" / "{city}" **12/400 ink-700** + `ChevronRight` 16. Line-height 18 (baseline-to-baseline 18.2 in the reference). Clicking opens a pincode popover (zod-validated 6-digit PIN, persisted in the zustand location store).
 3. **Search**: x 320 → 884, **`flex-1 max-w-[564px]`, h 40**. Input: 1px **`line-strong`** border, **radius-md** on the left, px 16, placeholder "Search Product, Category, Brand..." 14 **ink-500**. Button: 60×40 `brand-600`, radius-md on the right, white `Search` icon 20px.
 4. **Actions** (`ml-auto`, items **50px** apart, icon 22 ink-700 + 12px + label 14/400): `CircleUser` "Login Now" (icon at x 981) · `Truck` "Track Order" (x 1130) · `ShoppingCart` "Cart" (x 1288) with a `brand-600` count badge (16px, 10/500 white) · 37px · `EllipsisVertical` 28 / stroke 2.5 (ink x 1396–1401), 11px from the container's right padding.
@@ -211,7 +211,7 @@ Measured from `04-hero.png` (2.2×) plus the tab bar in `00-home-full.png` (that
 - Arrows: **34px** white circles, `shadow-arrow`, `ChevronLeft/Right` 20 **ink-900**, 16px inset, vertically centred. md and up.
 - Indicators: **all five shown**, 4px-tall pills with their bottoms 15px above the slide bottom. Each sits in a **24px-tall button with 4.5px side padding**, which satisfies WCAG 2.5.8 target size, so the visible gap is **9** (the reference has 8). Inactive: **15 wide, white**. Active: **35 wide, ink-900**. Clicking jumps to that slide.
 - Autoplay every 5s (Embla loop, duration 25), paused on hover and on keyboard focus, and off under `prefers-reduced-motion`.
-- **Tab bar** (attached under the slide): white, **h 54**, radius-md bottom corners, 5 equal columns with full-height 1px **`surface-muted`** dividers. Each tab, from padding-top 9: title **12/16 500 UPPERCASE ink-700** + subtitle **12/16 400 ink-700**, both centred and truncated. Active tab: **title and subtitle** `brand-600`, with a 2px `brand-600` underline across the full column at the bar's bottom. Clicking a tab jumps to its slide; the active tab follows autoplay.
+- **Tab bar** (attached under the slide): white, **h 54**, radius-md bottom corners, one equal column per slide (3 today; 5 in the reference) with full-height 1px **`surface-muted`** dividers. Each tab, from padding-top 9: title **12/16 500 UPPERCASE ink-700** + subtitle **12/16 400 ink-700**, both centred and truncated. Active tab: **title and subtitle** `brand-600`, with a 2px `brand-600` underline across the full column at the bar's bottom. Clicking a tab jumps to its slide; the active tab follows autoplay.
 - 15px of band below the tab bar before the promo banners.
 - Mobile (< md): 2.4:1 slides with 8px radius on all corners, tab bar and arrows hidden, indicators 12px above the bottom, swipe to change.
 
@@ -281,6 +281,7 @@ Measured from `09-category-showcase.png` (2.2045×; the box is 1408 wide) and th
 - **Product row:** 39.5 (`mt-10`) below the tiles. ProductCarousel `boxed`: lg+ cards **186 wide, gap 17 (pitch 203), min-h 309**. The track starts at the box padding and is clipped **25** inside the box's right edge (5px into the padding), so the 7th card shows 145px. The next arrow's right edge sits on that clip line, 130 below the card top. 12 products per block (most-reviewed in the category's children).
 - **Missing files:** tile images fall back to a white radial "podium" with the parent category's lucide icon (`CategoryIcon`). Brand logos fall back to the brand name, 11/700 uppercase `brand-700`, inside the circle (`FallbackImage`).
 - **Below xl:** BrandCard full width on top (mt 0), tiles below (gap 20): 4 columns at md+, 2 at base. Base circles are 64 with gap 8.
+- **Compact block** (≤ 6 tiles + products, for a category with very few products): one row sized to its content, so no empty space. BrandCard (`flex-1`), then the tiles (**207** wide) and product cards (**186** wide) side by side, gap 20; below xl they share one grid (4 columns md+, 2 base). Larger categories keep the two-row layout above.
 
 ### 5.11 FeaturedArrivals
 Same container as 5.10 with no top row: SectionHeader "FEATURED ARRIVALS" + `boxed` product carousel inside a `surface-muted` box.
@@ -290,9 +291,12 @@ Same container as 5.10 with no top row: SectionHeader "FEATURED ARRIVALS" + `box
 - 3–6 logo cells, h 120, divided by 1px vertical `line` rules, logo greyscale → colour on hover. Logos: Bosch, Magicut, KPT, XPS, Dewalt, Makita.
 
 ### 5.13 Certifications *(Tools Solutions client section)*
-- `brand-800` block, radius-lg, padding 48 48 0, h 330. Cards overlap the block bottom edge by 110px.
-- Title "CERTIFICATIONS" 40/700 white + sub "– Our certifications and authorisations" 15 white/80. A "Certificates" pill button sits on the right (brand-900 bg, white text, radius-full, h 48, px 28).
-- 3 certificate cards: white, radius-lg, padding 10, aspect 1.25, `shadow-card-hover`. Clicking one opens a lightbox.
+Placed **below CustomerReviews** (client request; §1 order updated). Component `sections/Certifications` (server, `getCertificates()`) + `sections/CertificatesCarousel` (client). `data-section="certifications"`. Clean and image-only (client request).
+- **Section:** container width, `pb-12`, white. `SectionHeader` (§5.7) "CERTIFICATIONS", 20px above the row.
+- **Row:** Embla (align start, trimSnaps), cards **440 wide** (max 85%), gap 20, swipeable. Each card is a button holding only the certificate image (1600×1128, landscape): white, 1px `line` border, radius-md, padding 8, `shadow-card-hover` on hover. The image's accessible name is "{issuer} certificate: {title}, valid {dates}".
+- **Navigation:** lg+ `CarouselArrow`s on the row edges, vertically centred, shown only when it overflows; below lg, dots (8px, active 24×8 `brand-600`).
+- **Lightbox:** native `<dialog>` (`showModal`: focus trap, Esc) covering the viewport with its own `ink-900/80` dim layer (theme tokens don't reach `::backdrop`), centring a `min(92vw, 1100px)` white frame (padding 8, radius-md) with the image only, a round close button on the corner and previous / next buttons (also ←/→ keys). Clicking outside the certificate closes.
+- **Data:** the client's scans in `src/lib/certificates/`, converted to `/images/certificates/*.webp` (1600×1128); titles, issuers and dates copied from the certificates (`prisma/seed/data/certificates.ts`).
 
 ### 5.14 CustomerReviews
 Measured from `11-customer-reviews.png` (2.2014×) and `00-home-full.png` (spacing). Data: `getFeaturedReviews(8)` (`isFeatured`, newest first).
@@ -343,8 +347,8 @@ Measured in `00-home-full.png` (2.2×, layout at 1440) and `13-footer.png` (1.81
 ---
 
 ## 6. Imagery rules
-- **Product images:** transparent or white background, product centred, 800×800 WebP, ≤ 80KB.
-- **Category tiles / city cards:** product on a soft round podium backdrop (same style as the Moglix tiles), 600×600.
+- **Product images:** transparent background (alpha WebP cut-outs), product trimmed and centred with a 7% margin, 800×800, ≤ 80KB, shown `object-contain` on the white card. Sources: the client's own listing photos (`/images/products/ts/`) and, where a product has none, Wikimedia Commons photos credited in `docs/IMAGE-CREDITS.md` (`/images/products/shared/`). Both are cut out with `pnpm images:cutout`. Banners and category tiles are built from the Commons photos (`pnpm images:photos`).
+- **Category tiles / city cards:** product on a soft round podium backdrop (same style as the Moglix tiles), 600×600. Only the **10 top categories** have their own image; sub-category tiles reuse the matching shared product photo (`prisma/seed/data/products/shared-images.ts`).
 - **Banners:** hero **2816×594**, promo4 684×220, service3 **918×300** (2× of 459×150), illustration only on the right ~42%, with no text and the left 58% kept plain so the live copy stays readable. Use the brand gradient and Tools Solutions typography inside banners. (Hero artwork: **2816×594**.) Never use Moglix's own banners.
 - **Brand logos:** SVG or 200×200 PNG on transparent.
 - All files live in `public/images/**` and are referenced by seed data. See `docs/SPEC.md §6` for sourcing.
@@ -498,3 +502,22 @@ References: `30-cart.png` (cart) and `34-login.png` (login). Moglix's checkout a
 - The cart estimates the state from the pincode (`lib/gst-state.ts`; prefixes that span two states, e.g. 244/247/262 UP–Uttarakhand, stay unknown). The order uses the address's State field.
 - **Payments**: COD always. "Pay Online (test mode)" records PAID without charging and is offered only in development or with `PAYMENTS_TEST_MODE=1`, and the server enforces the same rule.
 
+
+---
+
+## 11. Error pages (Phase 6)
+
+### 11.1 404 (`errors/NotFoundView`, 36-404.png)
+Measured from `36-404.png` (1440, DPR 1; y from the rail's bottom edge).
+- Routes: `app/not-found.tsx` (unmatched URLs; wraps the view in `layout/StoreShell` because it renders outside the `(store)` layout) and `app/(store)/not-found.tsx` (`notFound()` from PDP / PLP / brand). `data-section="not-found"`.
+- Band: `surface-muted`, 15px side inset, flush under the CategoryRail. White panel, no radius, ends 543px below the rail (in the reference, without the search box).
+- Hero art (`errors/ForkliftIllustration`): Moglix's forklift is their asset, so this is an original inline SVG with the same composition (forklift carrying a crate that reads **404 / PAGE NOT FOUND** over faded warehouse racking), filled only with theme tokens (`brand-800/900/950`, `ink-*`, `tile-3` crate, `tag-fg` tape, `new-badge` hazard plate). 640×372 at 40px below the panel top; scales to the panel width below md.
+- Copy (Tools Solutions voice, Moglix shape): title **16/24 500 ink-900** "Oops!!! Page not Found!!", 39px below the art; body **14/20 400 ink-700**, 6px below.
+- **Search box** (not in the Moglix reference; Phase 6 asks for it): the header `SearchBox` (suggestions included), max 600 wide, 20px under the body, then a "Go to homepage" `brand-600` 14/500 link. Panel bottom padding 42.
+- **Trending Categories**: title 16/24 500 ink-900, 11px below the panel; 14px → six cards, **211×190**, gap **28**, white, radius-sm. Image box 90 at 28 from the top (category `imageUrl`, lucide category icon fallback), 6px → label 13/18 500 ink-900. Hover: `shadow-card-hover`, label `brand-600`. Data: `getTrendingCategories()` (first six showcase categories). 15px band → ValueProps (its own 15px divider makes the reference's 20).
+- md: 3 columns, gap 12, cards 150 tall, 70px image box. Base: 2 columns.
+- Status: unmatched URLs return **404**. `notFound()` thrown inside a PPR page after streaming starts keeps **200** and Next injects `noindex` (Next docs, not-found.js "Status codes").
+
+### 11.2 Error (`errors/ErrorView`)
+- Same panel and art; the crate reads **500 / NOT DELIVERED**. Title "Oops!!! Something went wrong!!", body asks to retry, then **TRY AGAIN** (filled `brand-600`, h 40, radius-sm, 14/500 uppercase, calls `retry()`) + **GO TO HOMEPAGE** (outlined) with a 16px gap; `Reference: <digest>` 12px ink-500 when the server error has one.
+- `app/(store)/error.tsx` renders inside the store chrome, `app/(checkout)/error.tsx` under the checkout header, `app/error.tsx` (a group layout failed) under a bare 64px logo bar, and `app/global-error.tsx` (the root layout failed) brings its own `<html>`, `globals.css` and Roboto.

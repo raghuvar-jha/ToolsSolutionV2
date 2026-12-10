@@ -1,5 +1,6 @@
 import { Bestsellers } from "@/components/sections/Bestsellers";
 import { CategoryShowcase } from "@/components/sections/CategoryShowcase";
+import { Certifications } from "@/components/sections/Certifications";
 import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { PromoBanners4 } from "@/components/sections/PromoBanners4";
@@ -18,8 +19,9 @@ export default function Home() {
       <Bestsellers />
       <ServiceBanners3 />
       <CategoryShowcase />
-      {/* FeaturedArrivals (3.8), Partners + Certifications (3.9) go here. */}
+      {/* FeaturedArrivals (3.8) and Partners (3.9) go here. */}
       <CustomerReviews />
+      <Certifications />
     </main>
   );
 }

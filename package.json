@@ -10,13 +10,21 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:visual": "playwright test",
+    "test:e2e": "playwright test --project=e2e",
+    "test:visual": "playwright test --project=visual",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed/index.ts",
     "db:reset": "prisma migrate reset --force && pnpm db:seed",
     "images:check": "tsx scripts/images-check.ts",
-    "capture:pages": "tsx scripts/capture-pages.ts"
+    "images:icons": "tsx scripts/images-icons.ts",
+    "images:photos": "tsx scripts/images-photos.ts",
+    "images:prompts": "tsx scripts/images-prompts.ts",
+    "images:import": "tsx scripts/images-import.ts",
+    "images:cutout": "${TS_REMBG_PYTHON:-python3} scripts/images-cutout.py",
+    "capture:pages": "tsx scripts/capture-pages.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

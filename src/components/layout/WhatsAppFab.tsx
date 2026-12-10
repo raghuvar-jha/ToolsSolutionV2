@@ -7,6 +7,7 @@ export function WhatsAppFab() {
   if (!site.whatsappNumber) return null;
   return (
     <a
+      data-section="whatsapp-fab"
       href={whatsappHref(site.whatsappNumber)}
       target="_blank"
       rel="noopener noreferrer"

@@ -35,7 +35,7 @@ model Brand {
   id         String          @id @default(cuid())
   slug       String          @unique
   name       String
-  logoUrl    String
+  logoUrl    String? // null until the real logo file is in public/ (SPEC §5.5)
   isPartner  Boolean         @default(false) // Partners section
   products   Product[]
   categories CategoryBrand[]

@@ -9,9 +9,11 @@ import powerTools from "./power-tools";
 import safetySupplies from "./safety-supplies";
 import welding from "./welding";
 
-export type { SeedProduct } from "./_define";
+import type { SeedProduct } from "./_define";
 
-export const products = [
+export type { SeedProduct };
+
+export const products: SeedProduct[] = [
   ...cuttingDrilling,
   ...powerTools,
   ...measuringInspection,
@@ -23,3 +25,10 @@ export const products = [
   ...electricals,
   ...pneumatics,
 ];
+
+/** Sub-category tiles reuse the photo of their first product, so categories need only 10 images of their own. */
+export function subCategoryImageUrl(sub: string): string {
+  const url = products.find((p) => p.categorySlug === sub)?.images[0]?.url;
+  if (!url) throw new Error(`Sub-category "${sub}" has no product to take a photo from`);
+  return url;
+}

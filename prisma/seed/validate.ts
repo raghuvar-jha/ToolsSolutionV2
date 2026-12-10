@@ -33,7 +33,7 @@ export function validateSeedData(): string[] {
   const railOrders = [...topCategories.map((t) => t.railOrder), ...railCollections.map((c) => c.railOrder)].filter((r) => r !== null);
   check(railOrders.length === 11 && new Set(railOrders).size === 11, "rail must have 11 unique positions (DESIGN.md §5.3)");
 
-  check(products.length === 140, `expected 140 products, got ${products.length}`);
+  check(products.length === 148, `expected 148 products, got ${products.length}`);
   for (const top of topCategories) {
     const n = count(products, (p) => p.topCategorySlug === top.slug);
     check(n >= 12, `${top.slug} has ${n} products, needs ≥12`);
@@ -63,7 +63,7 @@ export function validateSeedData(): string[] {
     if (p.isBestseller) check(p.ratingAvg >= 4.3, `${at}: bestseller rating must be ≥4.3`);
     check(p.specs.length >= 6 && p.specs.length <= 10, `${at}: needs 6–10 specs, has ${p.specs.length}`);
     check(p.specs.every((s) => s.value.trim() !== ""), `${at}: spec values missing (expected ${p.specLabelCount})`);
-    check(p.images.length >= 1 && p.images.length <= 4, `${at}: needs 1–4 images`);
+    check(p.images.length === 1 && /^\/images\/products\/(shared|ts)\/[a-z0-9-]+\.webp$/.test(p.images[0]!.url), `${at}: needs its one product photo`);
     check(p.priceTiers.length >= 2 && p.priceTiers.length <= 3, `${at}: needs 2–3 price tiers`);
     check(p.priceTiers.every((t, i, a) => t.price < (a[i - 1]?.price ?? p.price)), `${at}: tier prices must decrease`);
     check(/^\d{4}$/.test(p.hsnCode), `${at}: HSN must be 4 digits`);
@@ -90,7 +90,7 @@ export function validateSeedData(): string[] {
   });
 
   // Banners, certificates, popular searches
-  for (const [slot, n] of [["HERO", 5], ["PROMO4", 4], ["SERVICE3", 3]] as const) {
+  for (const [slot, n] of [["HERO", 3], ["PROMO4", 4], ["SERVICE3", 3]] as const) {
     check(count(banners, (b) => b.slot === slot) === n, `expected ${n} ${slot} banners`);
   }
   check(certificates.length === 3, "expected 3 certificates");

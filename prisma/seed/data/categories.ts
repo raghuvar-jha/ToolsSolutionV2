@@ -10,9 +10,9 @@ export const topCategories = [
     name: "Cutting & Drilling",
     railOrder: 2,
     showcaseOrder: 1,
-    topBrands: ["magicut", "kpt", "xps", "bosch"],
+    topBrands: ["magicut", "addison", "bosch", "kpt"],
     seoText:
-      "Annular cutters, TCT hole saws, HSS drill bits, core cutters, taps, dies and reamers for fabrication shops, structural steel and maintenance teams.",
+      "TCT and HSS annular cutters, broach cutters, hole saws, HSS drills, reamers, taps, end mills, milling cutters and tool bits for fabrication shops, tool rooms and maintenance teams.",
     children: [
       { slug: "annular-cutters", name: "Annular Cutters" },
       { slug: "tct-hole-saws", name: "TCT Hole Saws" },
@@ -20,6 +20,8 @@ export const topCategories = [
       { slug: "core-cutters", name: "Core Cutters" },
       { slug: "taps-dies", name: "Taps & Dies" },
       { slug: "reamers", name: "Reamers" },
+      { slug: "milling-cutters", name: "Milling Cutters" },
+      { slug: "tool-bits", name: "Tool Bits & Holders" },
     ],
   },
   {
@@ -27,7 +29,7 @@ export const topCategories = [
     name: "Power Tools",
     railOrder: 3,
     showcaseOrder: 2,
-    topBrands: ["bosch", "dewalt", "makita", "black-decker"],
+    topBrands: ["bosch", "dewalt", "makita", "kpt"],
     seoText:
       "Corded and cordless drills, angle grinders, impact drivers, rotary hammers, combo kits and circular saws from Bosch, Dewalt, Makita and more.",
     children: [
@@ -44,7 +46,7 @@ export const topCategories = [
     name: "Measuring & Inspection",
     railOrder: 4,
     showcaseOrder: 3,
-    topBrands: ["insize", "mitutoyo", "yamayo", "stanley"],
+    topBrands: ["insize", "mitutoyo", "stanley", "bosch"],
     seoText:
       "Micrometers, vernier and digital calipers, dial indicators, height gauges, measuring tapes and laser distance meters for QC labs and shop floors.",
     children: [
@@ -61,9 +63,9 @@ export const topCategories = [
     name: "Hand Tools",
     railOrder: 5,
     showcaseOrder: 4,
-    topBrands: ["taparia", "jhalani", "stanley", "eastman"],
+    topBrands: ["taparia", "jhalani", "stanley", "unbrako"],
     seoText:
-      "Spanners, wrenches, pliers, screwdrivers, socket sets, hammers and complete tool kits for maintenance, automotive and electrical work.",
+      "Spanners, Allen keys, torque wrenches, pliers, screwdrivers, socket sets, hammers, saw blades and complete tool kits for maintenance, automotive and electrical work.",
     children: [
       { slug: "spanners-wrenches", name: "Spanners & Wrenches" },
       { slug: "pliers", name: "Pliers" },
@@ -71,6 +73,7 @@ export const topCategories = [
       { slug: "socket-sets", name: "Socket Sets" },
       { slug: "hammers", name: "Hammers" },
       { slug: "tool-kits", name: "Tool Kits" },
+      { slug: "saw-blades", name: "Saws & Blades" },
     ],
   },
   {
@@ -78,7 +81,7 @@ export const topCategories = [
     name: "Safety Supplies",
     railOrder: 6,
     showcaseOrder: 5,
-    topBrands: ["karam", "udyogi", "3m", "venus"],
+    topBrands: ["karam", "udyogi", "3m", "ingco"],
     seoText:
       "IS-certified safety shoes, helmets, gloves, goggles and respiratory masks for factories, construction sites and warehouses.",
     children: [
@@ -94,15 +97,17 @@ export const topCategories = [
     name: "Clamping & Workholding",
     railOrder: 7,
     showcaseOrder: 6,
-    topBrands: ["stanley", "eastman", "insize", "mitutoyo"],
+    topBrands: ["p-tech", "unbrako", "xps", "lps"],
     seoText:
-      "Bench vices, drill machine vices, C-clamps, toggle clamps and magnetic bases to hold work steady on the bench, drill press and inspection table.",
+      "Bench vices, drill machine vices, C-clamps, toggle clamps, strap clamps, T-bolts, magnetic bases and socket head screws to hold work steady on the bench, machine table and fixture.",
     children: [
       { slug: "bench-vices", name: "Bench Vices" },
       { slug: "drill-machine-vices", name: "Drill Machine Vices" },
       { slug: "c-clamps", name: "C-Clamps" },
       { slug: "toggle-clamps", name: "Toggle Clamps" },
       { slug: "magnetic-bases", name: "Magnetic Bases" },
+      { slug: "machine-clamping", name: "Clamping Studs & T-Bolts" },
+      { slug: "fasteners", name: "Socket Screws & Fasteners" },
     ],
   },
   {
@@ -140,7 +145,7 @@ export const topCategories = [
     name: "Electricals",
     railOrder: 10,
     showcaseOrder: 9,
-    topBrands: ["polycab", "bosch", "dewalt", "makita"],
+    topBrands: ["polycab", "bosch", "dewalt", "ingco"],
     seoText:
       "FR and FRLS house wires, extension boards, MCBs, RCCBs and Li-ion power tool batteries for electricians and site teams.",
     children: [
@@ -155,7 +160,7 @@ export const topCategories = [
     name: "Pneumatics",
     railOrder: null,
     showcaseOrder: 10,
-    topBrands: ["ingco", "stanley", "black-decker", "dewalt"],
+    topBrands: ["ingco", "stanley", "p-tech", "dewalt"],
     seoText:
       "Air compressors, tyre inflators, air impact wrenches, spray guns, hoses and fittings for garages, paint shops and assembly lines.",
     children: [
@@ -193,4 +198,5 @@ export type SubCategorySlugOf<T extends TopCategorySlug> = Extract<
 export type SubCategorySlug = TopCategory["children"][number]["slug"];
 
 export const categoryIconUrl = (slug: string) => `/images/icons/categories/${slug}.webp`;
-export const categoryImageUrl = (slug: string) => `/images/categories/${slug}.webp`;
+/** Top categories only: 10 photo tiles. Sub-categories reuse their first product's photo (subCategoryImageUrl). */
+export const categoryImageUrl = (slug: TopCategorySlug) => `/images/categories/${slug}.webp`;

@@ -157,7 +157,7 @@ const groups: { label: string; links: Link[] }[] = [
     links: [
       brand("Taparia", "taparia"),
       brand("Jhalani", "jhalani"),
-      brand("Eastman", "eastman"),
+      brand("Addison", "addison"),
       brand("Karam", "karam"),
       brand("Udyogi", "udyogi"),
       brand("Cumi", "cumi"),

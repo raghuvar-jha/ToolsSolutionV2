@@ -49,7 +49,7 @@ export async function getCategory(slug: string): Promise<CategoryInfo | null> {
   });
 }
 
-export type BrandInfo = { id: string; slug: string; name: string; logoUrl: string };
+export type BrandInfo = { id: string; slug: string; name: string; logoUrl: string | null };
 
 export async function getBrand(slug: string): Promise<BrandInfo | null> {
   "use cache";

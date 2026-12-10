@@ -10,6 +10,9 @@ import { getShowcaseBlocks, type ShowcaseBlock } from "@/lib/queries/home";
 /** Tile pastels, cycled per block (DESIGN.md §2: replaces Moglix's peach/sage). */
 const TILE_BG = ["bg-tile-1", "bg-tile-2", "bg-tile-3", "bg-tile-4", "bg-tile-5", "bg-tile-6"] as const;
 
+/** Up to this many tiles + products, a block renders as one compact row (DESIGN.md §5.10). */
+const COMPACT_MAX = 6;
+
 const focusRing = "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2";
 
 /** "Top Brands & Related Categories": 4 brand circles on a diagonal white fade (09-category-showcase.png). */
@@ -45,9 +48,9 @@ function BrandCard({ brands }: { brands: ShowcaseBlock["brands"] }) {
 }
 
 /** Child-category tile: square image box on the block's pastel, then name + "Explore Now". */
-function CategoryTile({ tile, parentSlug, bg }: { tile: ShowcaseBlock["tiles"][number]; parentSlug: string; bg: string }) {
+function CategoryTile({ tile, parentSlug, bg, className = "" }: { tile: ShowcaseBlock["tiles"][number]; parentSlug: string; bg: string; className?: string }) {
   return (
-    <li>
+    <li className={className}>
       <Link href={`/c/${tile.slug}`} className={`group block rounded-md p-2.5 pb-[27px] text-center ${bg} ${focusRing}`}>
         <span className="relative block aspect-square overflow-hidden rounded-md">
           <FallbackImage
@@ -78,6 +81,24 @@ function ShowcaseBlockView({ block, index }: { block: ShowcaseBlock; index: numb
   return (
     <section aria-labelledby={titleId} className="mt-[59px]">
       <SectionHeader id={titleId} title={block.name} viewAllHref={`/c/${block.slug}`} />
+      {block.tiles.length + block.products.length <= COMPACT_MAX ? (
+        // Small category: one row (brands, tiles, product cards) sized to its content, no empty second row.
+        <div className="rounded-md bg-surface-muted px-5 pt-5 pb-[30px]">
+          <div className="flex flex-col gap-5 xl:flex-row">
+            {block.brands.length > 0 && <BrandCard brands={block.brands} />}
+            <ul className="grid grid-cols-2 gap-5 md:grid-cols-4 xl:flex xl:shrink-0">
+              {block.tiles.map((t) => (
+                <CategoryTile key={t.slug} tile={t} parentSlug={block.slug} bg={bg} className="xl:w-[207px]" />
+              ))}
+              {block.products.map((p) => (
+                <li key={p.id} className="xl:w-[186px]">
+                  <ProductCard product={p} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
       <div className="rounded-md bg-surface-muted px-5 pt-5 pb-[30px]">
         <div className="flex flex-col gap-5 xl:flex-row xl:gap-0">
           {block.brands.length > 0 && <BrandCard brands={block.brands} />}
@@ -97,6 +118,7 @@ function ShowcaseBlockView({ block, index }: { block: ShowcaseBlock; index: numb
           </div>
         )}
       </div>
+      )}
     </section>
   );
 }
